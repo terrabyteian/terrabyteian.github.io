@@ -1,0 +1,97 @@
+# Headless mode
+
+The same engine without the UI: output streams with a per-module prefix, and
+the exit code tells CI what happened.
+
+![rug list, then a filtered headless plan streaming per-module output](../assets/rug/demo-headless.gif)
+
+!!! note
+
+    `--dir` must come **before** the subcommand.
+
+## Subcommands
+
+| Subcommand | What it runs | Notes |
+|---|---|---|
+| `init` | `terraform init` | |
+| `plan` | `terraform plan` | |
+| `apply` | `terraform apply -auto-approve` | prompts for confirmation unless `-y` |
+| `destroy` | `terraform destroy -auto-approve` | prompts for confirmation unless `-y` |
+| `exec <cmd> [args...]` | arbitrary subcommand | |
+| `list` | prints the config file in use and discovered modules, then exits | |
+
+`exec` runs anything the binary supports — `rug exec validate --all`, for
+example.
+
+## Flags
+
+For `init`, `plan`, `apply`, `destroy` and `exec`:
+
+| Flag | Description |
+|---|---|
+| `--filter <string>` | Only run on modules whose path contains this substring |
+| `--all` | Run on all discovered root modules — also what happens when `--filter` is omitted |
+| `-y` / `--yes` | Skip confirmation prompt (apply and destroy) |
+
+## Examples
+
+```sh
+rug --dir infra/ plan --all
+rug --dir infra/ apply --filter vpc -y
+rug --dir infra/ exec validate --all
+rug --dir infra/ list
+```
+
+## Output
+
+stdout carries only the `[module] …` lines of terraform's own output, so it is
+safe to pipe or parse. rug's own messages go to stderr: when every task has
+finished it prints a summary, one row per module in the order they were
+listed — status, duration and, for `plan`, `apply` and `destroy`, the resource
+counts — and a one-line total:
+
+```
+rug: summary
+  platform/dns                 success  0.2s  +1 ~0 -0
+  platform/networking          success  0.2s  +1 ~0 -0
+  platform/networking/subnets  failed   0.1s
+rug: 3 modules: 2 succeeded, 1 failed in 0.3s, +2 ~0 -0
+```
+
+A run of a single module gets that total as one line
+(`rug: platform/dns: success in 0.2s, +1 ~0 -0`). The summary is also printed
+when a signal stops the run, and `rug list` prints none.
+
+### Colour
+
+terraform and tofu colour their output even when it is piped. rug removes those
+escape codes unless stdout is a terminal, so `rug plan --all > plan.log` and
+`| grep` get plain text. Set `NO_COLOR` to any non-empty value to strip them on
+a terminal too. The summary on stderr follows the same rule for stderr. The TUI
+always shows colour.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| `0` | Every task succeeded |
+| `1` | A task failed, or no modules matched the filter — a failed plan fails the pipeline |
+| `130` / `143` / `129` | rug was stopped by SIGINT (++ctrl+c++) / SIGTERM / SIGHUP: `128` plus the signal number |
+
+## Stopping a headless run
+
+++ctrl+c++, a CI job cancel or timeout (SIGTERM) or a closed terminal (SIGHUP)
+does not abandon terraform mid-run. rug sends every running task a single
+interrupt — what one ++ctrl+c++ does to terraform run by hand — so it stops
+gracefully and releases its state lock. rug keeps streaming output until every
+task has exited, prints how many were cancelled, and exits with the signal's
+code from the table above. Tasks that had not started yet never start.
+
+!!! warning "A second signal is a hard kill"
+
+    Send the signal a second time to kill whatever is still running. terraform
+    gets no chance to clean up and can leave a state lock behind.
+
+rug never escalates by itself in headless mode, so if your CI kills a cancelled
+job after a grace period, make that period long enough for terraform to finish
+the operation it is in the middle of.

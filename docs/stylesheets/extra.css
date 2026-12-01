@@ -1,0 +1,136 @@
+:root {
+  --tb-accent: #c2410c;
+}
+
+[data-md-color-scheme="slate"] {
+  --tb-accent: #fb923c;
+  --md-hue: 24;
+}
+
+body[data-md-color-scheme][data-md-color-primary] {
+  --md-accent-fg-color: var(--tb-accent);
+  --md-typeset-a-color: var(--tb-accent);
+}
+
+.md-header {
+  box-shadow: none;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-tabs {
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.md-typeset img {
+  border-radius: 8px;
+}
+
+/* Home page */
+
+.tb-hero {
+  padding: 3.5rem 0 2rem;
+  max-width: 34rem;
+}
+
+.md-typeset .tb-hero h1 {
+  margin: 0 0 0.6rem;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--md-default-fg-color);
+}
+
+.tb-hero h1 span {
+  color: var(--tb-accent);
+}
+
+.tb-hero p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .tb-label {
+  margin: 2rem 0 0.8rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--md-default-fg-color--light);
+}
+
+.tb-project {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 1.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+
+.tb-project:hover {
+  border-color: var(--tb-accent);
+}
+
+.md-typeset .tb-project h2 {
+  margin: 0 0 0.2rem;
+  font-family: var(--md-code-font-family);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.md-typeset .tb-project h2 a {
+  color: var(--md-default-fg-color);
+  text-decoration: none;
+}
+
+.md-typeset .tb-project .tb-kind {
+  margin: 0 0 0.8rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.7rem;
+  color: var(--tb-accent);
+}
+
+.tb-project p {
+  margin: 0 0 1rem;
+}
+
+.md-typeset .tb-project img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.md-typeset .tb-project .md-button {
+  margin: 0 0.4rem 0.4rem 0;
+  padding: 0.4em 1.2em;
+  font-size: 0.7rem;
+}
+
+.md-typeset .md-button--primary {
+  background-color: var(--tb-accent);
+  border-color: var(--tb-accent);
+  color: #fff;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .md-button--primary {
+  color: #1c1917;
+}
+
+@media screen and (max-width: 60em) {
+  .tb-project {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding: 1.2rem;
+  }
+
+  .tb-hero {
+    padding-top: 2rem;
+  }
+
+  .md-typeset .tb-hero h1 {
+    font-size: 2rem;
+  }
+}

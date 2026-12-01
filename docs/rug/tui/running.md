@@ -1,0 +1,50 @@
+# Running commands
+
+One board for the whole run: command, status, timing, and resource changes per
+module, with the highlighted module's output streaming underneath. ++enter++
+fullscreens the output. `C` cancels — an interrupt first, not a hard kill, so
+terraform shuts down gracefully and releases its state lock.
+
+![Three plans running in parallel with live output, fullscreen, and a clean cancel](../../assets/rug/demo-run.gif)
+
+*Cancelling only the marked task: the other two run to completion.*
+
+## Scope
+
+Actions on the Run screen apply to the whole session or a marked subset; the
+++shift++ variant targets just the highlighted row. So `p` plans every module
+in the session (or the rows you marked with ++space++), and `P` plans only the
+highlighted one.
+
+++esc++ returns to Select while tasks keep running; ++tab++ jumps back into the
+running session.
+
+## Never waits on a prompt
+
+Tasks run without access to your terminal, and with `TF_INPUT=0` unless you set
+`TF_INPUT` yourself. A variable with no value is an error in the task's output,
+not a prompt nobody can see, and anything terraform launches that would ask on
+the terminal (an ssh key passphrase during `init`, say) fails instead of
+hanging — load keys into `ssh-agent` first.
+
+## Copying output
+
+Drag to select in the output pane; the text is copied on release. `y` re-copies
+the current selection and `Y` copies the whole output of the highlighted task.
+
+Selected text is copied two ways at once: to the system clipboard, and as an
+OSC 52 escape so the copy also works over SSH and inside tmux
+(`set -g set-clipboard on`) or zellij, provided your terminal supports OSC 52.
+To use the terminal emulator's native selection instead, hold ++shift++ while
+dragging. A plain click (no drag) never starts a selection — it only clears the
+current one.
+
+`w` toggles output wrap, which breaks lines at character boundaries.
+
+## Force-unlock
+
+`U` reads the lock's holder and id from the module's state lock and clears it
+after a confirm.
+
+The full list of keys is in the
+[key bindings reference](../reference/key-bindings.md#run-screen).

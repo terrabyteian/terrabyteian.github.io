@@ -1,0 +1,9 @@
+[project]
+name = "terrabyteian-site"
+version = "0.0.0"
+description = "Home page and project docs for terrabyteian"
+requires-python = ">=3.12"
+dependencies = ["zensical>=0.1.4,<0.2"]
+
+[tool.uv]
+package = false

@@ -1,0 +1,86 @@
+site_name: terrabyteian
+site_url: https://terrabyteian.github.io/
+site_description: Projects by terrabyteian, and their documentation.
+repo_url: https://github.com/terrabyteian
+repo_name: terrabyteian
+copyright: "&copy; terrabyteian"
+
+theme:
+  name: material
+  icon:
+    logo: material/layers-triple
+    repo: fontawesome/brands/github
+  font:
+    text: Inter
+    code: JetBrains Mono
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: white
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: black
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.instant
+    - navigation.sections
+    - navigation.indexes
+    - navigation.footer
+    - navigation.top
+    - toc.follow
+    - content.code.copy
+    - content.tabs.link
+    - search.suggest
+    - search.highlight
+
+extra_css:
+  - stylesheets/extra.css
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/terrabyteian
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:zensical.extensions.emoji.twemoji
+      emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - rug:
+      - rug/index.md
+      - Installation: rug/installation.md
+      - The TUI:
+          - Selecting modules: rug/tui/selecting.md
+          - Running commands: rug/tui/running.md
+          - Cached plans: rug/tui/cached-plans.md
+          - State explorer: rug/tui/state-explorer.md
+          - Quitting: rug/tui/quitting.md
+      - Headless mode: rug/headless.md
+      - Configuration: rug/configuration.md
+      - Reference:
+          - Key bindings: rug/reference/key-bindings.md
+          - Module discovery: rug/reference/modules.md

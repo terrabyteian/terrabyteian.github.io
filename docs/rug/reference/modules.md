@@ -1,0 +1,27 @@
+# Module discovery
+
+rug walks the tree under the start directory (`--dir`, defaulting to the
+current directory) and lists the modules it finds.
+
+## What counts as a module
+
+Any directory holding `*.tf`, `*.tf.json`, `*.tofu` or `*.tofu.json` files.
+
+It is a **root module** (runnable) when it has a lock file, local state, or a
+`backend` or `cloud` block; otherwise it is a **library module**.
+
+## Library modules
+
+Library modules are hidden by default. `--show-library`, or
+`show_library_modules = true` in [`rug.toml`](../configuration.md), also lists
+modules with no backend/cloud/state signals.
+
+## Skipped directories
+
+Directories named in `ignore_dirs` in [`rug.toml`](../configuration.md) are
+skipped during discovery.
+
+## Listing what was found
+
+`rug list` prints the config file in use and the discovered modules, then
+exits.

@@ -1,0 +1,21 @@
+# Cached plans
+
+A successful plan is saved per module and badged `P:{age}`. Apply consumes that
+saved plan instead of re-planning, and the confirm dialog shows which plan
+it will use and how old it is. No drift between what you reviewed and what ships.
+
+![Planning a module, then applying the cached plan it produced](../../assets/rug/demo-cached-plan.gif)
+
+## Plans never touch disk
+
+Plan output can contain secrets, so saved plans are never written to the
+filesystem. rug holds each plan in memory (Linux) or in an unlinked anonymous
+file (macOS) and hands it to terraform via `/dev/fd`, so it has no filesystem
+path and vanishes when rug exits, even on a crash.
+
+## Targeted plans
+
+A plan made from the [state explorer](state-explorer.md#targeting) with
+`-target=` addresses is cached too. Its badge carries a `·T{n}` suffix —
+`P:{age}·T{n}` — and applying it warns you in the confirm dialog and lists
+exactly which addresses the apply covers.
