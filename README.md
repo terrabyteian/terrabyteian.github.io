@@ -16,3 +16,12 @@ Pushing to `main` deploys the site.
 1. Add its pages under `docs/<project>/`.
 2. Add a tab for it under `nav:` in `mkdocs.yml`.
 3. Add a card for it to `docs/index.md`.
+
+## rug's demo videos
+
+The recordings under `docs/assets/rug/` come from the rug repo. After
+re-recording there (`scripts/record-demos.sh`), bring them over with:
+
+```sh
+scripts/sync-rug-demos.sh ../rug
+```

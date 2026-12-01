@@ -28,7 +28,7 @@ body[data-md-color-scheme][data-md-color-primary] {
 /* Home page */
 
 .tb-hero {
-  padding: 3.5rem 0 2rem;
+  padding: 2.5rem 0 1.5rem;
   max-width: 34rem;
 }
 
@@ -61,8 +61,8 @@ body[data-md-color-scheme][data-md-color-primary] {
 
 .tb-project {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 2rem;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 2.4rem;
   align-items: center;
   padding: 1.6rem;
   border: 1px solid var(--md-default-fg-color--lightest);
@@ -133,4 +133,76 @@ body[data-md-color-scheme][data-md-color-primary] {
   .md-typeset .tb-hero h1 {
     font-size: 2rem;
   }
+}
+
+/* Layout: a wider page, so terminal recordings and tables have room, with
+   prose held to a comfortable line length. */
+
+.md-grid {
+  max-width: 72rem;
+}
+
+.md-typeset > p,
+.md-typeset > ul,
+.md-typeset > ol,
+.md-typeset > blockquote,
+.md-typeset > .admonition,
+.md-typeset > details {
+  max-width: 38rem;
+}
+
+/* Terminal recordings */
+
+.md-typeset figure.tb-demo {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 1.4rem 0;
+}
+
+.tb-demo video,
+.tb-shot video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1540 / 830;
+  border-radius: 10px;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  background: #282a36;
+  box-shadow: 0 12px 32px -16px rgb(0 0 0 / 45%);
+}
+
+.md-typeset figure.tb-demo figcaption {
+  max-width: none;
+  margin: 0.6rem 0 0;
+  font-size: 0.7rem;
+  font-style: normal;
+  color: var(--md-default-fg-color--light);
+}
+
+.tb-shot {
+  display: block;
+}
+
+.md-typeset .tb-project .tb-install {
+  margin: 0 0 1.2rem;
+}
+
+.md-typeset .tb-project .tb-install code {
+  display: inline-block;
+  padding: 0.5em 0.9em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  font-size: 0.68rem;
+  background: transparent;
+}
+
+.md-typeset .tb-project .tb-install code::before {
+  content: "$ ";
+  color: var(--md-default-fg-color--lighter);
+  user-select: none;
+}
+
+.tb-shot a {
+  display: block;
 }

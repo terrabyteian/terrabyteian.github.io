@@ -72,7 +72,10 @@ nav:
   - Home: index.md
   - rug:
       - rug/index.md
-      - Installation: rug/installation.md
+      - Why rug: rug/why.md
+      - Getting started:
+          - Installation: rug/installation.md
+          - Your first session: rug/getting-started.md
       - The TUI:
           - Selecting modules: rug/tui/selecting.md
           - Running commands: rug/tui/running.md
@@ -82,5 +85,8 @@ nav:
       - Headless mode: rug/headless.md
       - Configuration: rug/configuration.md
       - Reference:
+          - CLI: rug/reference/cli.md
           - Key bindings: rug/reference/key-bindings.md
           - Module discovery: rug/reference/modules.md
+      - FAQ: rug/faq.md
+      - Changelog: rug/changelog.md

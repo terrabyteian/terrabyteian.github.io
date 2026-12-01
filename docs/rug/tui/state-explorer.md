@@ -4,7 +4,11 @@ Press `s` on any module to open the state explorer: resources grouped by child
 module, tainted resources flagged, `/` filtering by address, and ++enter++ to
 inspect any resource's attributes as highlighted JSON.
 
-![Browsing 48 state resources grouped by module, filtering, and inspecting one](../../assets/rug/demo-explorer.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-explorer.jpg" aria-label="Browsing 48 state resources grouped by module, filtering, and inspecting one">
+    <source src="/assets/rug/demo-explorer.mp4" type="video/mp4">
+  </video>
+</figure>
 
 Resources are grouped by child module: a header row like `▸ module.net (3)`
 sits above its indented member resources.
@@ -23,7 +27,11 @@ revealing them lasts only until you leave that resource.
 on a resource it selects that resource alone. Targeted operations act on the
 current selection, or the highlighted row if nothing is selected.
 
-![Selecting a whole child module in the explorer and running a targeted plan and apply](../../assets/rug/demo-targeted.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-targeted.jpg" aria-label="Selecting a whole child module in the explorer and running a targeted plan and apply">
+    <source src="/assets/rug/demo-targeted.mp4" type="video/mp4">
+  </video>
+</figure>
 
 *The `·T{n}` chip on a task counts its `-target=` addresses.*
 

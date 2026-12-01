@@ -10,7 +10,7 @@ hide:
 
 # terra<span>byte</span>ian
 
-Open-source tools, and the docs that go with them.
+Tools I wanted, couldn't find, and built.
 
 </div>
 
@@ -27,11 +27,15 @@ Open-source tools, and the docs that go with them.
 Run terraform or tofu across every module in your repo, in parallel, from one
 terminal. An interactive TUI by default, a headless CLI for scripts and CI.
 
+<p class="tb-install"><code>brew install terrabyteian/tap/rug</code></p>
+
 [Read the docs](rug/index.md){ .md-button .md-button--primary }
 [GitHub](https://github.com/terrabyteian/rug){ .md-button }
 
 </div>
 
-[![Eighteen terraform modules planned in parallel on the rug status board](assets/rug/demo-hero.gif)](rug/index.md)
+<div class="tb-shot">
+<a href="rug/" aria-label="rug documentation"><video autoplay muted loop playsinline poster="/assets/rug/demo-hero.jpg" aria-label="Eighteen terraform modules planned in parallel on the rug status board"><source src="/assets/rug/demo-hero.mp4" type="video/mp4"></video></a>
+</div>
 
 </div>

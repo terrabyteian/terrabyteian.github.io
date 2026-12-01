@@ -5,7 +5,11 @@ module, with the highlighted module's output streaming underneath. ++enter++
 fullscreens the output. `C` cancels — an interrupt first, not a hard kill, so
 terraform shuts down gracefully and releases its state lock.
 
-![Three plans running in parallel with live output, fullscreen, and a clean cancel](../../assets/rug/demo-run.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-run.jpg" aria-label="Three plans running in parallel with live output, fullscreen, and a clean cancel">
+    <source src="/assets/rug/demo-run.mp4" type="video/mp4">
+  </video>
+</figure>
 
 *Cancelling only the marked task: the other two run to completion.*
 

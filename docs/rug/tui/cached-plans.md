@@ -4,7 +4,11 @@ A successful plan is saved per module and badged `P:{age}`. Apply consumes that
 saved plan instead of re-planning, and the confirm dialog shows which plan
 it will use and how old it is. No drift between what you reviewed and what ships.
 
-![Planning a module, then applying the cached plan it produced](../../assets/rug/demo-cached-plan.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-cached-plan.jpg" aria-label="Planning a module, then applying the cached plan it produced">
+    <source src="/assets/rug/demo-cached-plan.mp4" type="video/mp4">
+  </video>
+</figure>
 
 ## Plans never touch disk
 

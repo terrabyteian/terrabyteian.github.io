@@ -19,10 +19,10 @@ Use either Homebrew or the install script, not both: the script's copy in
     curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | sh
     ```
 
-    Pin a specific version:
+    Pin a specific version (the [changelog](changelog.md) lists them):
 
     ```sh
-    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.13.3 sh
+    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.14.0 sh
     ```
 
     The installer places the `rug` binary in `~/.local/bin` (override with

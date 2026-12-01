@@ -3,7 +3,11 @@
 The same engine without the UI: output streams with a per-module prefix, and
 the exit code tells CI what happened.
 
-![rug list, then a filtered headless plan streaming per-module output](../assets/rug/demo-headless.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-headless.jpg" aria-label="rug list, then a filtered headless plan streaming per-module output">
+    <source src="/assets/rug/demo-headless.mp4" type="video/mp4">
+  </video>
+</figure>
 
 !!! note
 
@@ -42,6 +46,9 @@ rug --dir infra/ exec validate --all
 rug --dir infra/ list
 ```
 
+To pass arguments through to the subcommand, see
+[`rug exec`](reference/cli.md#rug-exec).
+
 ## Output
 
 stdout carries only the `[module] …` lines of terraform's own output, so it is
@@ -77,6 +84,42 @@ always shows colour.
 | `0` | Every task succeeded |
 | `1` | A task failed, or no modules matched the filter — a failed plan fails the pipeline |
 | `130` / `143` / `129` | rug was stopped by SIGINT (++ctrl+c++) / SIGTERM / SIGHUP: `128` plus the signal number |
+
+## In CI
+
+A GitHub Actions job that plans every module on each pull request, and fails
+if any plan fails:
+
+```yaml
+name: plan
+on: pull_request
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: opentofu/setup-opentofu@v1
+        with:
+          tofu_wrapper: false
+
+      - name: Install rug
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.14.0 sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - run: rug --dir infra/ init --all
+      - run: rug --dir infra/ plan --all
+```
+
+Give the job whatever credentials your backends and providers need; tasks
+inherit the job's environment.
+
+The plan output is on stdout with a `[module]` prefix on every line, and the
+summary is on stderr, so both show in the job log. To keep the plans as an
+artifact, redirect stdout: `rug --dir infra/ plan --all > plan.log`.
 
 ## Stopping a headless run
 

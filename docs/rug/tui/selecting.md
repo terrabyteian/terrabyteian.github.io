@@ -8,7 +8,11 @@ Type `/` to narrow the list as you type, ++space++ to mark modules, `*` to grab
 everything visible, and `[` / `]` to fold the tree by depth. Scope a run across
 a big monorepo in seconds — no cd-ing around.
 
-![Filtering the module list live, multi-selecting, and folding the tree by depth](../../assets/rug/demo-select.gif)
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-select.jpg" aria-label="Filtering the module list live, multi-selecting, and folding the tree by depth">
+    <source src="/assets/rug/demo-select.mp4" type="video/mp4">
+  </video>
+</figure>
 
 From here an action key starts a run on the selection: `i` init, `u` init
 `-upgrade`, `p` plan, `a` apply, `d` destroy, `U` force-unlock. `s` opens the

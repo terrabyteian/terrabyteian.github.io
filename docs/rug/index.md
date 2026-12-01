@@ -5,7 +5,11 @@
 rug discovers the root modules under a directory tree and multiplexes commands
 across them: an interactive TUI by default, a headless CLI for scripts and CI.
 
-![Eighteen terraform modules planned in parallel on the rug status board](../assets/rug/demo-hero.gif)
+<figure class="tb-demo">
+  <video autoplay muted loop playsinline controls poster="/assets/rug/demo-hero.jpg" aria-label="Eighteen terraform modules planned in parallel on the rug status board">
+    <source src="/assets/rug/demo-hero.mp4" type="video/mp4">
+  </video>
+</figure>
 
 ## Highlights
 
@@ -23,6 +27,10 @@ across them: an interactive TUI by default, a headless CLI for scripts and CI.
 - **Clean shutdown** — quitting, ++ctrl+c++, a `kill`, a CI cancel or a dropped
   ssh session interrupts running tasks so terraform can release its state locks
   before rug exits.
+
+New here? [Why rug](why.md) says when it is the right tool, and
+[Your first session](getting-started.md) walks through one from start to
+finish.
 
 ## Quick start
 
