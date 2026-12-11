@@ -22,7 +22,7 @@ Use either Homebrew or the install script, not both: the script's copy in
     Pin a specific version (the [changelog](changelog.md) lists them):
 
     ```sh
-    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.14.0 sh
+    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.15.0 sh
     ```
 
     The installer places the `rug` binary in `~/.local/bin` (override with

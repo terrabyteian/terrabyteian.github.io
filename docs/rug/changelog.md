@@ -3,6 +3,18 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.15.0 { #v0.15.0 }
+
+*December 11, 2026*
+
+- Select shows how many marked modules a filter or depth limit hides.
+  Folding the tree keeps the cursor on a visible module when one is available.
+- Run shows the marked subset separately from session results. The output
+  divider names the highlighted module, and the idle pane shows which keys
+  plan the selection or just that module.
+- Long paths keep their final component visible. Wide characters align with
+  the board columns, and selection marks and help stay visible at 40 columns.
+
 ## 0.14.0 { #v0.14.0 }
 
 *December 1, 2026*

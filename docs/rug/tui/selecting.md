@@ -5,8 +5,15 @@ The TUI has two screens. The **Select** screen is a full-window module picker;
 a live output pane for the highlighted module.
 
 Type `/` to narrow the list as you type, ++space++ to mark modules, `*` to grab
-everything visible, and `[` / `]` to fold the tree by depth. Scope a run across
-a big monorepo in seconds — no cd-ing around.
+everything visible, and `[` / `]` to fold the tree by depth. Long paths keep the
+module name visible at the right. The counter at the bottom right shows
+your position in the visible list.
+
+Filtering and folding preserve marks. If the footer reads
+`4 selected · 2 hidden`, all four modules will enter the session. To start
+over with just the filtered list, press `c` to clear marks and reset depth,
+then `*` to mark every match. With no marks, ++enter++ opens the highlighted
+module.
 
 <figure class="tb-demo">
   <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-select.jpg" aria-label="Filtering the module list live, multi-selecting, and folding the tree by depth">

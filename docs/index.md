@@ -26,7 +26,7 @@ My open-source projects, demos, and documentation.
 
 ## [rug](rug/index.md)
 
-[v0.14.0](rug/changelog.md){ .tb-version }
+[v0.15.0](rug/changelog.md){ .tb-version }
 <span class="tb-lang">Rust</span>
 
 </div>

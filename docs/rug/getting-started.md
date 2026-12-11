@@ -44,7 +44,7 @@ You land on the **Select** screen, a list of the same modules. Move with `j`
 and `k`, and mark modules with ++space++. `*` marks everything visible, and
 `/` filters the list as you type.
 
-Press `*` to mark all four.
+Press `*` to mark all four. Check that the footer says `4 selected`.
 
 ## 3. Initialise
 
@@ -58,8 +58,8 @@ output, and press ++enter++ to give the output the full window.
 
 ## 4. Plan
 
-When the inits are done, press `p`. On the Run screen an action applies to
-every module in the session, so this plans all four.
+When the header shows `✓4 done`, press `p`. With no subset marked on the
+board, this plans all four modules in the session.
 
 As each plan finishes, its row shows the resource counts: what the plan would
 add, change and destroy.
@@ -82,7 +82,8 @@ lowercase `a` would apply the whole session. A dialog shows the plan that will
 be applied and how old it is. Press `y` to confirm.
 
 When it finishes, do the same for `cluster`, then mark both apps with
-++space++ and press `a` to apply the two together.
+++space++. Check that the Run header says `2/4 selected`, then press `a`
+to apply the two together.
 
 !!! tip
 

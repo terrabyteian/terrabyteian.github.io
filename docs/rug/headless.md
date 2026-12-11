@@ -107,7 +107,7 @@ jobs:
 
       - name: Install rug
         run: |
-          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.14.0 sh
+          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.15.0 sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - run: rug --dir infra/ init --all

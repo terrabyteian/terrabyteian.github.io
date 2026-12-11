@@ -20,6 +20,14 @@ Actions on the Run screen apply to the whole session or a marked subset; the
 in the session (or the rows you marked with ++space++), and `P` plans only the
 highlighted one.
 
+For example, `1/3 selected` means your next `p` plans one marked module.
+Moving the cursor changes the output pane without changing that mark.
+Press `c` to clear the subset and plan all three with `p`.
+
+The header counts active, failed and successful tasks across the session.
+The **Output** divider identifies the highlighted module and its command.
+In a narrow terminal, press `?` for shortcuts that do not fit in the footer.
+
 ++esc++ returns to Select while tasks keep running; ++tab++ jumps back into the
 running session.
 
