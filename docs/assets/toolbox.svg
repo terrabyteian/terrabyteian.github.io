@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" fill="none" stroke="#262521" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="shade" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" stroke="none" fill="#d9d7ce"/>
+      <path d="M0 4 4 0" stroke-width=".8"/>
+    </pattern>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".9" fill="#262521" stroke="none"/>
+    </pattern>
+    <g id="clasp" fill="#fffaf0">
+      <rect width="17" height="23" rx="2"/>
+      <rect x="3" y="3" width="11" height="9" rx="1" fill="url(#shade)"/>
+      <path d="M5 18h7"/>
+    </g>
+  </defs>
+  <path fill="url(#dots)" stroke="none" d="m30 187 153-56 218 44-137 67z"/>
+  <!-- Rear wall and carry handle -->
+  <path d="m91 126 84-37 172 33-84 45z" fill="#37352f"/>
+  <g transform="matrix(1 .2 0 1 147 52)">
+    <path d="M0 79V9Q0 0 9 0h124q9 0 9 9v70h-12V12H12v67z" fill="url(#shade)"/>
+    <rect x="27" y="-4" width="88" height="20" rx="6" fill="#262521"/>
+    <path d="M35 1h68" stroke="#fffaf0" stroke-width="1.4"/>
+  </g>
+  <!-- Folding rule -->
+  <g transform="translate(184 156) rotate(-33)">
+    <rect x="-15" y="-132" width="30" height="145" rx="2" fill="#fffaf0"/>
+    <path d="M15-124H2m13 7H8m7 7H8m7 7H8m7 7H2m13 7H8m7 7H8m7 7H8m7 7H2m13 7H8m7 7H8m7 7H8m7 7H2"/>
+    <path d="M-10-125V0"/>
+  </g>
+  <!-- Screwdriver -->
+  <g transform="translate(201 153) rotate(-10)">
+    <path d="M-4 0v-69h8V0" fill="url(#shade)"/>
+    <path d="M-14-72q6-6 1-18v-31q0-11 13-11t13 11v31q-5 12 1 18v6h-28z" fill="#ff6828"/>
+    <path d="M-6-119v28m7-28v28m7-28v28M-12-72h24"/>
+  </g>
+  <!-- Open-end wrench -->
+  <g transform="translate(229 155) rotate(23)">
+    <path d="M-10 6v-88q0-6-6-10c-18-12-14-39 3-47v24l13 8 13-8v-24c17 8 21 35 3 47q-6 4-6 10V6z" fill="#fffdf4"/>
+    <path d="M-7-87q7 6 14 0L5 2H-7z" fill="url(#shade)"/>
+    <path d="M-19-128q-8 20 9 32"/>
+  </g>
+  <g transform="translate(280 163) rotate(37)">
+    <path d="M-11 0v-120h22V0" fill="#ff6828"/>
+    <path d="M-11-120 0-149l11 29-6-3-5 3-5-3z" fill="#fffaf0"/>
+    <path d="M-4-139 0-149l4 10z" fill="#262521"/>
+    <path d="M-5-122V0m10 0v-122"/>
+  </g>
+  <!-- Folded steel box -->
+  <path d="m91 122 171 35 85-37v69l-85 40-171-37z" fill="#ff6828"/>
+  <path d="m262 157 85-37v69l-85 40z" fill="#d64c19"/>
+  <path d="m262 157 85-37v69l-85 40z" fill="url(#dots)" opacity=".54"/>
+  <path d="m87 118 175 35 89-38v12l-89 39-175-36z" fill="#ff8847"/>
+  <path d="M262 153v13m-165-30 159 34m-158 16 157 34m14-1 71-34"/>
+  <g transform="matrix(1 .21 0 1 111 128)">
+    <use href="#clasp"/><use href="#clasp" x="108"/>
+    <rect x="41" y="19" width="44" height="21" rx="2" fill="#fffaf0"/>
+    <path d="M48 26h30m-30 7h20"/>
+  </g>
+  <path d="m286 169 37-17v11l-37 17z" fill="#262521"/>
+  <path stroke="#f55b1b" stroke-width="3" d="m80 95-17-5m24-7L76 70m280-36h14m-7-7v14M41 148h10m-5-5v10"/>
+  <path d="M219 19v14m-7-7h14M28 61h8m-4-4v8m346 81h12m-6-6v12"/>
+</svg>

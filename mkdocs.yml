@@ -1,14 +1,16 @@
 site_name: terrabyteian
 site_url: https://terrabyteian.github.io/
-site_description: Projects by terrabyteian, and their documentation.
+site_description: Explore open-source tools by terrabyteian, with demos, installation instructions, guides, and command references.
 repo_url: https://github.com/terrabyteian
 repo_name: terrabyteian
 copyright: "&copy; terrabyteian"
 
 theme:
   name: material
+  custom_dir: overrides
+  logo: assets/mark.svg
+  favicon: assets/mark.svg
   icon:
-    logo: material/layers-triple
     repo: fontawesome/brands/github
   font:
     text: Inter
@@ -29,8 +31,6 @@ theme:
         icon: material/weather-sunny
         name: Switch to light mode
   features:
-    - navigation.tabs
-    - navigation.instant
     - navigation.sections
     - navigation.indexes
     - navigation.footer
@@ -40,6 +40,9 @@ theme:
     - content.tabs.link
     - search.suggest
     - search.highlight
+
+extra_javascript:
+  - javascripts/site.js
 
 extra_css:
   - stylesheets/extra.css

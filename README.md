@@ -14,8 +14,10 @@ Pushing to `main` deploys the site.
 ## Adding a project
 
 1. Add its pages under `docs/<project>/`.
-2. Add a tab for it under `nav:` in `mkdocs.yml`.
-3. Add a card for it to `docs/index.md`.
+2. Add a section for it under `nav:` in `mkdocs.yml`.
+3. Link to it from `docs/index.md`. The Documentation link in
+   `overrides/partials/header.html` currently goes straight to rug. Point it
+   to a project index when a second set of docs is available.
 
 ## rug's demo videos
 

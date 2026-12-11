@@ -1,53 +1,58 @@
+---
+description: Install rug, discover Terraform or OpenTofu root modules, and run commands across them in parallel from one terminal.
+---
+
 # rug
 
-**Run terraform/tofu across every module in your repo — in parallel, from one terminal.**
+Run Terraform or OpenTofu across multiple modules in parallel. rug finds root
+modules in your repo and shows the progress, output, and resource changes for
+each one. Use the terminal interface to review plans or [run headless](headless.md)
+in scripts and CI.
 
-rug discovers the root modules under a directory tree and multiplexes commands
-across them: an interactive TUI by default, a headless CLI for scripts and CI.
+## Quick start
+
+With Homebrew on Apple Silicon or Linux, install rug and list the modules
+under your current directory.
+
+```sh
+brew install terrabyteian/tap/rug
+rug list
+```
+
+Run `rug` to open the module picker. Press ++space++ to mark a module and
+`p` to plan the selection. If you need to initialize the modules first,
+press `i` and wait for initialization to finish before planning.
+
+[Your first session :material-arrow-right:](getting-started.md){ .md-button .md-button--primary }
+[Other install options](installation.md){ .md-button }
 
 <figure class="tb-demo">
-  <video autoplay muted loop playsinline controls poster="/assets/rug/demo-hero.jpg" aria-label="Eighteen terraform modules planned in parallel on the rug status board">
+  <video data-autoplay muted loop playsinline controls poster="/assets/rug/demo-hero.jpg" aria-label="Eighteen terraform modules planned in parallel on the rug status board">
     <source src="/assets/rug/demo-hero.mp4" type="video/mp4">
   </video>
 </figure>
 
-## Highlights
+<span id="highlights"></span>
 
-- **Pick modules fast** — filter as you type, multi-select, and fold the tree
-  by depth. See [Selecting modules](tui/selecting.md).
-- **Watch every run, live** — one board with status, timing and resource
-  changes per module, and the output streaming underneath. See
-  [Running commands](tui/running.md).
-- **Apply the exact plan you reviewed** — a successful plan is saved in memory
-  and consumed by the next apply. See [Cached plans](tui/cached-plans.md).
-- **Browse and target state** — inspect resources, then plan, apply, taint or
-  remove exactly the ones you select. See [State explorer](tui/state-explorer.md).
-- **The same engine in CI** — per-module prefixed output and meaningful exit
-  codes. See [Headless mode](headless.md).
-- **Clean shutdown** — quitting, ++ctrl+c++, a `kill`, a CI cancel or a dropped
-  ssh session interrupts running tasks so terraform can release its state locks
-  before rug exits.
+## Guides
 
-New here? [Why rug](why.md) says when it is the right tool, and
-[Your first session](getting-started.md) walks through one from start to
-finish.
+| Task | Guide |
+| --- | --- |
+| Decide whether rug fits your workflow | [Why rug](why.md) |
+| Filter a large repo and mark modules | [Selecting modules](tui/selecting.md) |
+| Read live output and review resource counts | [Running commands](tui/running.md) |
+| Apply the exact plan you reviewed | [Cached plans](tui/cached-plans.md) |
+| Inspect individual resources and target a plan | [State explorer](tui/state-explorer.md) |
+| Stop running tasks and release locks | [Quitting](tui/quitting.md) |
+| Set concurrency or choose a binary | [Configuration](configuration.md) |
 
-## Quick start
+## Reference
 
-Install with Homebrew:
-
-```sh
-brew install terrabyteian/tap/rug
-```
-
-Then point it at your infrastructure:
-
-```sh
-rug                    # discover modules under the current directory
-rug --dir infra/       # start from a specific root
-```
-
-Other ways to install are on the [Installation](installation.md) page.
+- [CLI commands and flags](reference/cli.md)
+- [Keyboard shortcuts](reference/key-bindings.md)
+- [Module discovery rules](reference/modules.md)
+- [Frequently asked questions](faq.md)
+- [Changelog](changelog.md)
 
 ## License
 
