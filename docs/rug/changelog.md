@@ -3,6 +3,16 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.15.1 { #v0.15.1 }
+
+*December 15, 2026*
+
+- Select and Run highlight the last part of each module path in bold.
+  A darker cursor row makes marks, elapsed times and resource counts easier to read.
+- Run emphasizes session totals and labels the output pane with a mint badge.
+- Help separates shortcut columns with a divider. Dialogs have rounded
+  borders and bold titles. The layout and key bindings are unchanged.
+
 ## 0.15.0 { #v0.15.0 }
 
 *December 11, 2026*

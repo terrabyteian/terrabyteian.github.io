@@ -5,8 +5,11 @@ The TUI has two screens. The **Select** screen is a full-window module picker;
 a live output pane for the highlighted module.
 
 Type `/` to narrow the list as you type, ++space++ to mark modules, `*` to grab
-everything visible, and `[` / `]` to fold the tree by depth. Long paths keep the
-module name visible at the right. The counter at the bottom right shows
+everything visible, and `[` / `]` to fold the tree by depth. The last part of
+each path stays bold and visible even when the path is too long to fit.
+
+The shaded row follows the cursor. A dot beside a module means you’ve marked
+it, even after the cursor moves away. The counter at the bottom right shows
 your position in the visible list.
 
 Filtering and folding preserve marks. If the footer reads
