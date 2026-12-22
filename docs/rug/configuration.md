@@ -4,17 +4,22 @@ rug reads `rug.toml` from the start directory (`--dir`, defaulting to the
 current directory) or the nearest ancestor that has one, stopping at the
 repository root (the directory holding `.git`) or your home directory — so one
 `rug.toml` at the top of the repo applies at any depth, and an unrelated
-project's config further up is never picked up.
+project's config further up is never picked up. If none is found there, rug
+looks the same way from the current directory.
 
 `rug list` prints which file was used. A `rug.toml` that exists but can't be
 parsed is an error rather than being ignored.
+
+Because `binary` names a program to run, rug refuses a `rug.toml` owned by
+another user. It accepts your own, root's, and one owned by whoever owns the
+directory you started from, so a repo mounted into a container works.
 
 ## `rug.toml`
 
 All fields are optional:
 
 ```toml
-# Path to the terraform/tofu binary.
+# Name on PATH, or absolute path, of the terraform/tofu binary.
 # Overridden by TF_BINARY env var; auto-detected if omitted.
 binary = "tofu"
 
@@ -42,6 +47,6 @@ rug picks the binary to run in this order:
 
 | Variable | Effect |
 |---|---|
-| `TF_BINARY` | Path to the terraform/tofu binary; overrides `binary` in `rug.toml` |
+| `TF_BINARY` | Name on PATH, or absolute path, of the terraform/tofu binary; overrides `binary` in `rug.toml` |
 | `TF_INPUT` | Tasks run with `TF_INPUT=0` unless you set this yourself |
 | `NO_COLOR` | Any non-empty value strips colour from [headless output](headless.md#colour) on a terminal too |

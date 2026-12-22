@@ -52,6 +52,9 @@ you can select a workspace for a whole run with terraform's `TF_WORKSPACE`:
 TF_WORKSPACE=staging rug plan --all
 ```
 
+The [state explorer](tui/state-explorer.md) shows the same workspace: the one
+in `TF_WORKSPACE`, or else the one last chosen with `workspace select`.
+
 ## Does rug work with terragrunt?
 
 No. rug discovers directories that contain terraform configuration files and
@@ -74,7 +77,9 @@ an error in the task's output. Set the variable, or load the key into
 
 ## A run left a state lock behind. How do I clear it?
 
-Highlight the module and press `U`. rug reads the lock's id and holder and
+On the Select screen, clear any marks, highlight the module and press `U`. On
+the Run screen, `U` covers the marked rows, or every locked module if none are
+marked. rug reads the lock's id and holder and
 clears it after you confirm.
 
 Locks are left behind only by a hard kill: a second cancel, a third `q`, or a

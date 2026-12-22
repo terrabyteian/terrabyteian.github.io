@@ -13,6 +13,10 @@ inspect any resource's attributes as highlighted JSON.
 Resources are grouped by child module: a header row like `▸ module.net (3)`
 sits above its indented member resources.
 
+The explorer shows the state terraform itself would use: the active
+workspace's file for a local backend, or the output of `state pull` for a
+remote one.
+
 ## Sensitive values
 
 The attribute view hides every value the state file lists as sensitive —
@@ -25,7 +29,9 @@ revealing them lasts only until you leave that resource.
 
 ++space++ on a module header selects the whole module as a single `-target=`;
 on a resource it selects that resource alone. Targeted operations act on the
-current selection, or the highlighted row if nothing is selected.
+current selection, or the highlighted row if nothing is selected. The confirm
+dialog counts every resource a module address covers, including those a filter
+hides.
 
 <figure class="tb-demo">
   <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-targeted.jpg" aria-label="Selecting a whole child module in the explorer and running a targeted plan and apply">

@@ -9,10 +9,11 @@
 | `g` / `G` | Jump to first / last |
 | `Space` | Toggle multi-select |
 | `Ctrl+Space` | Range-select |
-| `*` / `c` | Select all visible (again to unselect them) / clear selection |
+| `*` / `c` | Select all visible (again to unselect them) / clear selection and reset depth |
 | `/` | Filter modules by name (`Enter` keep, `Esc` clear) |
 | `Esc` | Clear the applied filter |
 | `[` / `]` | Decrease / increase depth |
+| Mouse wheel / click | Move cursor |
 | `Enter` | Run the current selection |
 | `Tab` | Resume the existing run session |
 | `i` / `u` | Init / init `-upgrade` |
@@ -36,10 +37,11 @@
 | `i` / `p` / `a` / `d` | Init / plan / apply / destroy (subset, or all if none marked) |
 | `I` / `P` / `A` / `D` | Same, highlighted row only |
 | `u` / `U` | Init `-upgrade` / force-unlock |
-| `C` | Cancel active tasks in scope |
+| `C` | Cancel active tasks in scope; once all are cancelling, offer to kill them |
 | `x` | Clear completed task history |
 | Mouse drag | Select output text (copied to clipboard on release) |
-| Mouse click | Clear the current selection |
+| Mouse click | Move the board cursor to that row / clear the current text selection |
+| Mouse wheel | Move the board cursor / scroll the output |
 | `y` | Re-copy current text selection |
 | `Y` | Copy the whole output of the highlighted task |
 | `Enter` | Fullscreen output |

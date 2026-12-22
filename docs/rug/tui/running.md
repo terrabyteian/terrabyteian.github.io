@@ -32,6 +32,17 @@ Press `?` to see all shortcuts, including any that don’t fit in the footer.
 ++esc++ returns to Select while tasks keep running; ++tab++ jumps back into the
 running session.
 
+## Confirming and cancelling
+
+Only `y` confirms a dialog; any other key, ++enter++ included, backs out. Keys
+that arrive before a dialog has been on screen for a moment are dropped, and
+pasted text only goes into a filter, so neither a paste nor a fast burst of
+keys can confirm something you have not seen.
+
+`C` interrupts the tasks in scope that have not been interrupted yet. When all
+of them have been, it offers to kill them instead, which can leave a state lock
+behind.
+
 ## Never waits on a prompt
 
 Tasks run without access to your terminal, and with `TF_INPUT=0` unless you set

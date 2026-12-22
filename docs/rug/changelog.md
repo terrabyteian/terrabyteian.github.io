@@ -3,6 +3,43 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.16.0 { #v0.16.0 }
+
+*December 22, 2026*
+
+A security and reliability release. Upgrading is recommended.
+
+**Security**
+
+- Pasted text or a fast burst of keys can no longer confirm a destroy or apply
+  before its dialog is on screen. Only `y` confirms now; ++enter++ backs out.
+- Apply runs exactly the plan the dialog showed. If another plan finishes while
+  the dialog is open, rug asks again.
+- Terminal escape sequences in task output, directory names, resource keys and
+  lock holders no longer reach your terminal. Colours in task output still do.
+- rug refuses a `rug.toml` owned by another user, which could have chosen the
+  binary it runs on a shared machine.
+- Sensitive values are masked when an object has keys named `value` or `type`.
+- Updated `serde_json`, which fixes a stack overflow when parsing hostile state
+  files, and dropped 26 unused transitive dependencies.
+
+**Fixed**
+
+- The state explorer shows the active workspace, and reads a remote backend
+  even when an old local state file is still there.
+- Confirming an operation on a whole module shows how many resources it
+  covers, and long dialogs keep their warnings visible.
+- Pressing `C` again interrupts only what is still running, and asks
+  separately before killing a task that is shutting down.
+- A library module with a `terraform_remote_state` data source is no longer
+  treated as a root module. Symlinked configuration files are found.
+- Tasks could not always be cancelled when they left a background process
+  running. `nohup rug …` survives a closed terminal.
+- An empty `--filter` is an error instead of matching every module, and so is
+  a `--dir` that does not exist.
+- The state explorer stays fast with hundreds of child modules.
+- The installer checks that the new binary runs before replacing the old one.
+
 ## 0.15.1 { #v0.15.1 }
 
 *December 15, 2026*

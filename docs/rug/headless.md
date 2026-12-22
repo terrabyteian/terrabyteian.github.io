@@ -33,9 +33,9 @@ For `init`, `plan`, `apply`, `destroy` and `exec`:
 
 | Flag | Description |
 |---|---|
-| `--filter <string>` | Only run on modules whose path contains this substring |
+| `--filter <string>` | Only run on modules whose path, as shown by `rug list`, contains this substring. An empty value is an error, so an unset variable in a script cannot select everything |
 | `--all` | Run on all discovered root modules — also what happens when `--filter` is omitted |
-| `-y` / `--yes` | Skip confirmation prompt (apply and destroy) |
+| `-y` / `--yes` | Skip confirmation prompt (apply and destroy; not accepted by `exec`) |
 
 ## Examples
 
@@ -83,6 +83,7 @@ always shows colour.
 |---|---|
 | `0` | Every task succeeded |
 | `1` | A task failed, or no modules matched the filter — a failed plan fails the pipeline |
+| `2` | Invalid command line |
 | `130` / `143` / `129` | rug was stopped by SIGINT (++ctrl+c++) / SIGTERM / SIGHUP: `128` plus the signal number |
 
 ## In CI
@@ -107,7 +108,7 @@ jobs:
 
       - name: Install rug
         run: |
-          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.15.1 sh
+          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.16.0 sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - run: rug --dir infra/ init --all
@@ -138,3 +139,6 @@ code from the table above. Tasks that had not started yet never start.
 rug never escalates by itself in headless mode, so if your CI kills a cancelled
 job after a grace period, make that period long enough for terraform to finish
 the operation it is in the middle of.
+
+`nohup rug …` survives a closed terminal: rug leaves SIGHUP ignored when it was
+started that way.

@@ -8,7 +8,9 @@ current directory) and lists the modules it finds.
 Any directory holding `*.tf`, `*.tf.json`, `*.tofu` or `*.tofu.json` files.
 
 It is a **root module** (runnable) when it has a lock file, local state, or a
-`backend` or `cloud` block; otherwise it is a **library module**.
+`backend` or `cloud` block inside its `terraform` block; otherwise it is a
+**library module**. Symlinked configuration files count, symlinked directories
+are not followed.
 
 ## Library modules
 

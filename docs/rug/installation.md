@@ -22,7 +22,7 @@ Use either Homebrew or the install script, not both: the script's copy in
     Pin a specific version (the [changelog](changelog.md) lists them):
 
     ```sh
-    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.15.1 sh
+    curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.16.0 sh
     ```
 
     The installer places the `rug` binary in `~/.local/bin` (override with
@@ -39,7 +39,7 @@ Use either Homebrew or the install script, not both: the script's copy in
     [repository](https://github.com/terrabyteian/rug):
 
     ```sh
-    cargo install --path .
+    cargo install --locked --path .
     ```
 
 ## Supported platforms
@@ -50,6 +50,7 @@ Use either Homebrew or the install script, not both: the script's copy in
 | Linux | x86_64 |
 | Linux | arm64 |
 
+The Linux builds need glibc 2.30 or newer, so Alpine (musl) is not supported.
 There is no Intel Mac build.
 
 ## First run

@@ -42,7 +42,7 @@ asks for confirmation first, unless `-y` is given.
 
 | Option | Description |
 |---|---|
-| `--filter <FILTER>` | Only run on modules whose path contains this substring |
+| `--filter <FILTER>` | Only run on modules whose path, as shown by `rug list`, contains this substring. An empty value is an error, so an unset variable in a script cannot select everything |
 | `--all` | Run on all discovered root modules. This is also what happens when `--filter` is omitted |
 | `-y`, `--yes` | Skip the confirmation prompt (`apply` and `destroy`) |
 
@@ -84,6 +84,7 @@ rug --dir infra/ --show-library list
 |---|---|
 | `0` | Every task succeeded |
 | `1` | A task failed, no modules matched, or rug hit an error |
+| `2` | Invalid command line |
 | `130` / `143` / `129` | rug was stopped by SIGINT / SIGTERM / SIGHUP |
 
 See [Headless mode](../headless.md#exit-codes) for details.
@@ -92,7 +93,7 @@ See [Headless mode](../headless.md#exit-codes) for details.
 
 | Variable | Effect |
 |---|---|
-| `TF_BINARY` | Path to the terraform/tofu binary; overrides `binary` in `rug.toml` |
+| `TF_BINARY` | Name on PATH, or absolute path, of the terraform/tofu binary; overrides `binary` in `rug.toml` |
 | `TF_INPUT` | Tasks run with `TF_INPUT=0` unless you set this yourself |
 | `NO_COLOR` | Any non-empty value strips colour from headless output on a terminal too |
 
