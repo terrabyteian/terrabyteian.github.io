@@ -3,6 +3,23 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.17.2 { #v0.17.2 }
+
+*December 22, 2026*
+
+**Upgrade if you use Terraform 1.14 actions.** When a plan invoked actions, rug
+showed `-0` for what it would destroy, also in the dialog that asks you to
+approve an agent's apply. It now shows the real count.
+
+- Quitting no longer waits for a `state pull` that is still running.
+- `U` no longer offers a lock that was already force-unlocked, or that an apply
+  or destroy has taken since.
+- The state explorer shows one row, not two, for a resource with an object left
+  over from a failed replacement.
+- ++esc++ in the state explorer clears an applied filter before it closes.
+- The directory you start rug in is searched even if `ignore_dirs` names it.
+- A cached plan's counts stay on the Select screen after `x` clears its task.
+
 ## 0.17.1 { #v0.17.1 }
 
 *December 22, 2026*

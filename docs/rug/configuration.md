@@ -27,6 +27,7 @@ binary = "tofu"
 parallelism = 4
 
 # Directories to skip during module discovery.
+# The start directory itself is always searched, whatever its name.
 ignore_dirs = [".terraform", ".git", "node_modules", ".terragrunt-cache"]
 
 # Also list library modules (no backend/cloud/lock signals) in `rug list`,

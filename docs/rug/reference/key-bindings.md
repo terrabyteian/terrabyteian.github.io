@@ -71,4 +71,5 @@
 | `t` | Taint (module selections expand to member resources; data sources skipped) |
 | `D` | Remove from state (`state rm`, accepts module addresses) |
 | `r` | Refresh state |
-| `Esc` / `q` | Close |
+| `Esc` | Clear the applied filter, then close |
+| `q` | Close |
