@@ -23,6 +23,13 @@ modules with no backend/cloud/state signals.
 Directories named in `ignore_dirs` in [`rug.toml`](../configuration.md) are
 skipped during discovery.
 
+## After adding or removing a module
+
+rug looks for modules when it starts. In an open rug, press `r` on the Select
+screen to look again; `rug ctl refresh` does the same from
+[another terminal](../agents.md#commands). Your marks and cursor stay on their
+modules.
+
 ## Listing what was found
 
 `rug list` prints the config file in use and the discovered modules, then

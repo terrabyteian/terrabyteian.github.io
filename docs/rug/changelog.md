@@ -3,6 +3,20 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.18.0 { #v0.18.0 }
+
+*December 22, 2026*
+
+- [Coding agents](agents.md#commands) can pick up modules they just added or
+  removed, with `rug ctl refresh`. Until now they had to ask you to press `r`.
+- `r` keeps the modules you marked, and the cursor stays on its module when the
+  list shifts.
+- A start directory that can't be read is an error. It used to look like a
+  project with no modules.
+
+Restart any rug that is still open after upgrading, or `rug ctl refresh` won't
+work with it.
+
 ## 0.17.2 { #v0.17.2 }
 
 *December 22, 2026*
