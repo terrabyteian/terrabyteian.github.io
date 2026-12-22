@@ -9,8 +9,19 @@ on your own board, where you can watch them, and the agent tells you what they
 would change. When you say "apply the first one", rug asks you to confirm before
 anything happens.
 
-The agent works through `rug ctl`, which talks to a rug that is open in another
-terminal. Scripts can use it too.
+<figure class="tb-demo">
+  <video data-autoplay muted loop playsinline controls poster="/assets/rug/demo-agent.jpg" aria-label="A coding agent opens rug, plans three modules, and asks to apply one, which runs once the user approves it in rug">
+    <source src="/assets/rug/demo-agent.mp4" type="video/mp4">
+  </video>
+</figure>
+
+*A real Claude Code session, with the skill from `rug skill install`. The agent
+opens rug in a tmux pane, plans, reports, and asks to apply. The `o` and `y` that
+approve it are the user's keys, which the recording script presses here.*
+
+Agents work through `rug ctl`, a command that talks to a rug that is open in
+another terminal. Any agent that can run shell commands can use it, with no plugin
+or MCP server, and so can your scripts.
 
 ## Set up your agent
 
@@ -55,6 +66,16 @@ asking for the same thing again returns the open request. Resetting the session
     credentials and permissions as you do now.
 
 ## What stays yours
+
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-ctl.jpg" aria-label="rug ctl adds a module to the user's board, is refused a plan the user made, and asks for a destroy that the user declines">
+    <source src="/assets/rug/demo-ctl.mp4" type="video/mp4">
+  </video>
+</figure>
+
+*`rug ctl` on the left, your rug on the right. The new module joins your board as
+a guest row, marked `+`. Replacing a plan you made is refused. The destroy waits
+for you, and declining it exits `4`.*
 
 - **Approval.** Only a key you press in rug approves a request. `rug ctl` has no
   way to skip that.

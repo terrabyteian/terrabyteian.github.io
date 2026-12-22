@@ -1,3 +1,7 @@
+---
+render_macros: true
+---
+
 # Headless mode
 
 The same engine without the UI: output streams with a per-module prefix, and
@@ -108,7 +112,7 @@ jobs:
 
       - name: Install rug
         run: |
-          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION=v0.17.0 sh
+          curl -fsSL https://raw.githubusercontent.com/terrabyteian/rug/master/install.sh | RUG_VERSION={{ rug_version }} sh
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - run: rug --dir infra/ init --all

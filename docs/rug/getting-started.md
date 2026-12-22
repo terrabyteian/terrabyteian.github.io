@@ -110,6 +110,8 @@ See [Headless mode](headless.md) for the output format and exit codes.
 
 ## Where to go next
 
+- [Coding agents](agents.md) covers having an agent do the planning while you
+  watch and approve.
 - [Selecting modules](tui/selecting.md) covers filtering and folding a large
   tree.
 - [State explorer](tui/state-explorer.md) covers browsing state and running

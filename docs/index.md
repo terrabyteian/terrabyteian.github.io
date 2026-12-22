@@ -1,5 +1,6 @@
 ---
 title: Tools I’ve built
+render_macros: true
 hide:
   - navigation
   - toc
@@ -26,7 +27,7 @@ My open-source projects, demos, and documentation.
 
 ## [rug](rug/index.md)
 
-[v0.16.0](rug/changelog.md){ .tb-version }
+[{{ rug_version }}](rug/changelog.md){ .tb-version }
 <span class="tb-lang">Rust</span>
 
 </div>
@@ -34,6 +35,8 @@ My open-source projects, demos, and documentation.
 ### Terraform & OpenTofu multiplexer
 
 Run commands across modules in parallel from one terminal. Watch each plan in the interactive TUI, or run headless in CI.
+
+[Your coding agent](rug/agents.md) can work in it too: it plans on your board, and nothing is applied until you press `y`.
 
 <div class="tb-install" markdown>
 
@@ -65,7 +68,7 @@ brew install terrabyteian/tap/rug
   <video controls muted loop playsinline poster="assets/rug/demo-hero.jpg" aria-label="Planning 18 modules in parallel" src="assets/rug/demo-hero.mp4"></video>
   <div class="tb-demos" role="group" aria-label="Choose a recording" hidden>
     <button type="button" data-demo="hero" aria-pressed="true">Parallel plans</button>
-    <button type="button" data-demo="select" aria-pressed="false">Selection</button>
+    <button type="button" data-demo="agent" aria-pressed="false">Coding agent</button>
     <button type="button" data-demo="explorer" aria-pressed="false">State explorer</button>
     <button type="button" data-demo="headless" aria-pressed="false">Headless</button>
   </div>
@@ -77,7 +80,7 @@ brew install terrabyteian/tap/rug
 
 - [:material-download-outline: **Installation** Get rug running on macOS or Linux.](rug/installation.md)
 - [:material-console-line: **Your first session** Select modules, plan, and apply.](rug/getting-started.md)
-- [:material-book-open-outline: **CLI reference** Look up commands and flags.](rug/reference/cli.md)
+- [:material-robot-outline: **Coding agents** Let an agent plan, and approve what it applies.](rug/agents.md)
 
 </div>
 </div>

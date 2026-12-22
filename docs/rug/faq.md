@@ -43,6 +43,18 @@ rug exec plan --filter vpc -- -var-file=prod.tfvars -lock=false
 
 rug's own flags (`--filter`, `--all`) must come before the `--`.
 
+## Can my coding agent use rug?
+
+Yes. Run `rug skill install` once, then ask it to plan something. It works on the
+rug you have open, through `rug ctl`. See [Coding agents](agents.md).
+
+## Can an agent apply without asking me?
+
+Not through `rug ctl`. An apply, destroy, `init -upgrade` or force-unlock waits
+until you press `y` in rug, and no flag or setting skips that. It is a guardrail,
+not a security boundary: an agent with a shell can still run `tofu apply` itself,
+so keep limiting its credentials and permissions.
+
 ## Does rug support workspaces?
 
 There is no workspace picker in rug. Because tasks inherit the environment,

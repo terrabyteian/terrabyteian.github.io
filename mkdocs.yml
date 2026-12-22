@@ -70,6 +70,10 @@ markdown_extensions:
       emoji_generator: !!python/name:zensical.extensions.emoji.to_svg
   - toc:
       permalink: true
+  - zensical.extensions.macros:
+      render_by_default: false
+      on_undefined: strict
+      on_error_fail: true
 
 nav:
   - Home: index.md
@@ -79,6 +83,7 @@ nav:
       - Getting started:
           - Installation: rug/installation.md
           - Your first session: rug/getting-started.md
+      - Coding agents: rug/agents.md
       - The TUI:
           - Selecting modules: rug/tui/selecting.md
           - Running commands: rug/tui/running.md
@@ -86,7 +91,6 @@ nav:
           - State explorer: rug/tui/state-explorer.md
           - Quitting: rug/tui/quitting.md
       - Headless mode: rug/headless.md
-      - Coding agents: rug/agents.md
       - Configuration: rug/configuration.md
       - Reference:
           - CLI: rug/reference/cli.md

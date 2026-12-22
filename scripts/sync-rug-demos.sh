@@ -32,6 +32,8 @@ poster_at() {
     demo-explorer) echo 0.30 ;;
     demo-targeted) echo 0.22 ;;
     demo-headless) echo 0.92 ;;
+    demo-agent) echo 0.74 ;;
+    demo-ctl) echo 0.74 ;;
     *) echo 0.50 ;;
   esac
 }

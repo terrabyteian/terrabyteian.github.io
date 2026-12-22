@@ -19,6 +19,12 @@ Pushing to `main` deploys the site.
    `overrides/partials/header.html` currently goes straight to rug. Point it
    to a project index when a second set of docs is available.
 
+## rug's version
+
+`{{ rug_version }}` is the newest entry in `docs/rug/changelog.md`, read by
+`main.py` when the site is built. Pages that use it have `render_macros: true` in
+their front matter. Don't write the version out by hand.
+
 ## rug's demo videos
 
 The recordings under `docs/assets/rug/` come from the rug repo. After

@@ -42,3 +42,15 @@ if (player) {
 if (!reducedMotion.matches) {
   document.querySelector(".tb-demo video[data-autoplay]")?.play().catch(() => {});
 }
+
+// The build takes rug's version from the changelog. This covers the time between
+// a release and the next deploy.
+const version = document.querySelector(".tb-version");
+if (version) {
+  fetch("https://api.github.com/repos/terrabyteian/rug/releases/latest")
+    .then((response) => response.ok ? response.json() : {})
+    .then(({ tag_name }) => {
+      if (/^v\d+\.\d+\.\d+$/.test(tag_name)) version.textContent = tag_name;
+    })
+    .catch(() => {});
+}

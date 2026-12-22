@@ -1,5 +1,5 @@
 ---
-description: Install rug, discover Terraform or OpenTofu root modules, and run commands across them in parallel from one terminal.
+description: Install rug, discover Terraform or OpenTofu root modules, and run commands across them in parallel from one terminal, by hand or with a coding agent.
 ---
 
 # rug
@@ -7,7 +7,8 @@ description: Install rug, discover Terraform or OpenTofu root modules, and run c
 Run Terraform or OpenTofu across multiple modules in parallel. rug finds root
 modules in your repo and shows the progress, output, and resource changes for
 each one. Use the terminal interface to review plans or [run headless](headless.md)
-in scripts and CI.
+in scripts and CI. A [coding agent](agents.md) can work in the same interface
+beside you, and only you can approve what it wants to apply.
 
 ## Quick start
 
@@ -32,6 +33,26 @@ press `i` and wait for initialization to finish before planning.
   </video>
 </figure>
 
+## Work with your coding agent
+
+Tell your agent "open rug and plan the networking modules". The plans run on a
+board you can watch, and the agent reports what they would change. Say "apply the
+first one" and rug asks *you*: nothing changes until you press `y`.
+
+<figure class="tb-demo">
+  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-agent.jpg" aria-label="A coding agent opens rug, plans three modules, and asks to apply one, which runs once the user approves it in rug">
+    <source src="/assets/rug/demo-agent.mp4" type="video/mp4">
+  </video>
+</figure>
+
+```sh
+rug skill install
+```
+
+Run that once to teach your agents to use rug.
+[Working with coding agents](agents.md) covers what they can do and what stays
+yours.
+
 <span id="highlights"></span>
 
 ## Guides
@@ -39,11 +60,11 @@ press `i` and wait for initialization to finish before planning.
 | Task | Guide |
 | --- | --- |
 | Decide whether rug fits your workflow | [Why rug](why.md) |
+| Let a coding agent plan, and approve what it applies | [Coding agents](agents.md) |
 | Filter a large repo and mark modules | [Selecting modules](tui/selecting.md) |
 | Read live output and review resource counts | [Running commands](tui/running.md) |
 | Apply the exact plan you reviewed | [Cached plans](tui/cached-plans.md) |
 | Inspect individual resources and target a plan | [State explorer](tui/state-explorer.md) |
-| Let a coding agent plan, and approve what it applies | [Coding agents](agents.md) |
 | Stop running tasks and release locks | [Quitting](tui/quitting.md) |
 | Set concurrency or choose a binary | [Configuration](configuration.md) |
 

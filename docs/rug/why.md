@@ -22,6 +22,9 @@ once, and act on the results without leaving the terminal.
 - **Safe to stop.** Cancelling, quitting, a CI timeout or a dropped ssh session
   interrupts terraform the way one ++ctrl+c++ would, so it releases its state
   locks. See [Quitting](tui/quitting.md).
+- **Your coding agent works where you can see it.** An agent plans on your own
+  board and reports back. Applying, destroying and unlocking wait for a key only
+  you press. See [Coding agents](agents.md).
 - **The same thing in CI.** The headless commands run on the same engine as the
   TUI, with output you can pipe and exit codes a pipeline can act on. See
   [Headless mode](headless.md).
@@ -36,6 +39,7 @@ once, and act on the results without leaving the terminal.
 | Per-module status and output | No | Prefixed log | Board, plus prefixed log when headless |
 | Interactive selection and state browsing | No | No | Yes |
 | Applies the plan you reviewed | If you write it | With plan files on disk | Yes, held in memory |
+| Lets a coding agent work beside you | It runs the commands itself | It runs the commands itself | On your board, with your approval |
 
 ## When rug is the wrong tool
 
