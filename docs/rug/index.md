@@ -43,6 +43,7 @@ press `i` and wait for initialization to finish before planning.
 | Read live output and review resource counts | [Running commands](tui/running.md) |
 | Apply the exact plan you reviewed | [Cached plans](tui/cached-plans.md) |
 | Inspect individual resources and target a plan | [State explorer](tui/state-explorer.md) |
+| Let a coding agent plan, and approve what it applies | [Coding agents](agents.md) |
 | Stop running tasks and release locks | [Quitting](tui/quitting.md) |
 | Set concurrency or choose a binary | [Configuration](configuration.md) |
 

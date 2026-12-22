@@ -3,6 +3,26 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.17.0 { #v0.17.0 }
+
+*December 22, 2026*
+
+rug works with [coding agents](agents.md). Ask one to plan some modules, watch
+the plans on your own board, and approve what it wants to apply.
+
+- `rug skill install` teaches your agents to use rug. `rug skill show` prints the
+  guide they follow.
+- `rug ctl` talks to a rug that is open in another terminal. It lists modules,
+  tasks and cached plans, prints task output, starts `plan` and `init`, and waits
+  for tasks. `--json` prints machine-readable answers.
+- `rug ctl apply`, `destroy`, `unlock` and `init --upgrade` only ask. The header
+  shows that a request is waiting, `o` opens it, and nothing runs until you press
+  `y`.
+- `rug ctl` can't cancel tasks you started or move your screen while you are
+  using it, and it replaces a plan you made only with `--replace`. Tasks started through `rug ctl` are tagged
+  `·ctl`, and modules it adds to your session are marked `+`.
+- `control = false` in [`rug.toml`](configuration.md#rugtoml) turns this off.
+
 ## 0.16.0 { #v0.16.0 }
 
 *December 22, 2026*

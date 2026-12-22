@@ -20,6 +20,7 @@
 | `p` / `a` | Plan / apply |
 | `d` / `U` | Destroy / force-unlock |
 | `s` | State explorer for the highlighted module |
+| `o` | Review the oldest request from [`rug ctl`](../agents.md#approve-what-an-agent-asks-for) |
 | `r` / `R` | Refresh modules / reset session |
 | `?` | Help |
 | `q` / `Ctrl-C` | Quit — asks first while tasks are running ([Quitting](../tui/quitting.md)) |
@@ -38,6 +39,7 @@
 | `I` / `P` / `A` / `D` | Same, highlighted row only |
 | `u` / `U` | Init `-upgrade` / force-unlock |
 | `C` | Cancel active tasks in scope; once all are cancelling, offer to kill them |
+| `o` | Review the oldest request from [`rug ctl`](../agents.md#approve-what-an-agent-asks-for) |
 | `x` | Clear completed task history |
 | Mouse drag | Select output text (copied to clipboard on release) |
 | Mouse click | Move the board cursor to that row / clear the current text selection |

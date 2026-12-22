@@ -32,6 +32,9 @@ ignore_dirs = [".terraform", ".git", "node_modules", ".terragrunt-cache"]
 # Also list library modules (no backend/cloud/lock signals) in `rug list`,
 # like --show-library (default: false).
 show_library_modules = false
+
+# Let `rug ctl` talk to an open rug (default: true).
+control = true
 ```
 
 ## Binary detection

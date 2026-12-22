@@ -86,6 +86,7 @@ nav:
           - State explorer: rug/tui/state-explorer.md
           - Quitting: rug/tui/quitting.md
       - Headless mode: rug/headless.md
+      - Coding agents: rug/agents.md
       - Configuration: rug/configuration.md
       - Reference:
           - CLI: rug/reference/cli.md

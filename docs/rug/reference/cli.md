@@ -78,6 +78,22 @@ rug --dir infra/ list
 rug --dir infra/ --show-library list
 ```
 
+### `rug ctl`
+
+```
+rug ctl [--json] [--pid <PID>] <COMMAND>
+```
+
+Talks to a rug that is open in another terminal. The commands, and the exit codes
+they use in place of the ones below, are in
+[Working with coding agents](../agents.md#commands).
+
+### `rug skill`
+
+`rug skill install` teaches your coding agents to use rug, and `rug skill show`
+prints the guide they follow. See
+[Set up your agent](../agents.md#set-up-your-agent).
+
 ## Exit codes
 
 | Code | Meaning |
