@@ -37,7 +37,9 @@ press `i` and wait for initialization to finish before planning.
 
 Tell your agent "open rug and plan the networking modules". The plans run on a
 board you can watch, and the agent reports what they would change. Say "apply the
-first one" and rug asks *you*: nothing changes until you press `y`.
+first one" and rug asks *you*: nothing changes until you press `y`. It works side
+by side in tmux, herdr, Rex or any other multiplexer, or with a rug you already
+have open in another terminal.
 
 <figure class="tb-demo">
   <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-agent.jpg" aria-label="A coding agent opens rug, plans three modules, and asks to apply one, which runs once the user approves it in rug">

@@ -3,6 +3,15 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.17.1 { #v0.17.1 }
+
+*December 22, 2026*
+
+- [Coding agents](agents.md#works-in-any-terminal) can open rug beside themselves
+  in herdr, as they already could in tmux and Rex. In any other multiplexer or
+  scriptable terminal, they are told to use its own command. If you ran
+  `rug skill install` before, you don't need to run it again.
+
 ## 0.17.0 { #v0.17.0 }
 
 *December 22, 2026*

@@ -48,6 +48,12 @@ rug's own flags (`--filter`, `--all`) must come before the `--`.
 Yes. Run `rug skill install` once, then ask it to plan something. It works on the
 rug you have open, through `rug ctl`. See [Coding agents](agents.md).
 
+## Do I need tmux or another multiplexer to use rug with an agent?
+
+No. The agent can use a rug that is open in any terminal on the same machine. A
+multiplexer only lets it open rug beside itself. See
+[Works in any terminal](agents.md#works-in-any-terminal).
+
 ## Can an agent apply without asking me?
 
 Not through `rug ctl`. An apply, destroy, `init -upgrade` or force-unlock waits

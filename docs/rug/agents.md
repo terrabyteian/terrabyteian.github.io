@@ -23,6 +23,21 @@ Agents work through `rug ctl`, a command that talks to a rug that is open in
 another terminal. Any agent that can run shell commands can use it, with no plugin
 or MCP server, and so can your scripts.
 
+## Works in any terminal
+
+It doesn't matter where rug runs. `rug ctl` finds it by project, not by window or
+pane, so the agent and rug can be side by side in a multiplexer or in two separate
+terminal windows.
+
+| Your setup | What happens |
+|---|---|
+| rug is already open, in any terminal | The agent uses that one |
+| The agent runs in tmux, herdr or Rex | It opens rug in a pane beside itself |
+| The agent runs in another multiplexer or a scriptable terminal, such as Zellij, screen, WezTerm or kitty | It is told to do the same with that program's own command |
+| The agent runs in a plain terminal | It asks you to run `rug` in another window or tab, and carries on when it is open |
+
+The agent and rug have to run on the same machine, as the same user.
+
 ## Set up your agent
 
 ```sh
@@ -37,9 +52,6 @@ The skill tells the agent to run `rug skill show`, which prints the full guide
 from the rug you have installed, so upgrading rug upgrades the guide too. For an
 agent that reads neither directory, tell it to run `rug skill show`. To remove the
 skill, delete those `rug` directories.
-
-The agent opens rug beside it if it can, in Rex or tmux for example. Otherwise it
-works with the one you have open.
 
 ## Approve what an agent asks for
 
