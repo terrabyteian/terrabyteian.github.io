@@ -9,8 +9,15 @@
       <span class="md-visually-hidden">{{ lang.t('nav') }}</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
-      <a href="{{ nav.homepage.url | url }}" {% if not page.url or page.url == "." %}aria-current="page"{% endif %}>Home</a>
-      <a href="{{ 'rug/' | url }}" {% if page.url and page.url != "." %}aria-current="location"{% endif %}>Documentation</a>
+      {% for project in config.extra.projects if page.url is startingwith(project.url) %}
+        {% set linked = project.links | map("last") | list %}
+        <a class="tb-crumb" href="{{ project.url | url }}" {% if page.url == project.url %}aria-current="page"{% endif %}>{{ project.name }}</a>
+        {% for label, path in project.links %}
+          {# The first link stands for every page that has no link of its own. #}
+          {% set here = page.url == path or (loop.first and page.url != project.url and page.url not in linked) %}
+          <a href="{{ path | url }}" {% if here %}aria-current="{{ 'page' if page.url == path else 'location' }}"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      {% endfor %}
       <span hidden data-md-component="header-topic">{{ page.title }}</span>
     </div>
     {% if config.theme.palette %}
@@ -36,7 +43,7 @@
       {% endif %}
     {% endif %}
     <a class="tb-github md-icon" href="{{ config.repo_url }}" aria-label="GitHub profile">
-      {% include ".icons/fontawesome/brands/github.svg" %}<span>GitHub</span>
+      {% include ".icons/fontawesome/brands/github.svg" %}<span>github</span>
     </a>
   </nav>
 </header>

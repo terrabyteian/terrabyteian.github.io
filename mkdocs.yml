@@ -13,7 +13,7 @@ theme:
   icon:
     repo: fontawesome/brands/github
   font:
-    text: Inter
+    text: IBM Plex Sans
     code: JetBrains Mono
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -48,6 +48,14 @@ extra_css:
   - stylesheets/extra.css
 
 extra:
+  # What the header shows on each project's pages.
+  projects:
+    - name: rug
+      url: rug/
+      links:
+        - [docs, rug/overview/]
+        - [agents, rug/agents/]
+        - [changelog, rug/changelog/]
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/terrabyteian
@@ -79,6 +87,7 @@ nav:
   - Home: index.md
   - rug:
       - rug/index.md
+      - Overview: rug/overview.md
       - Why rug: rug/why.md
       - Getting started:
           - Installation: rug/installation.md

@@ -13,11 +13,11 @@ Pushing to `main` deploys the site.
 
 ## Adding a project
 
-1. Add its pages under `docs/<project>/`.
-2. Add a section for it under `nav:` in `mkdocs.yml`.
-3. Link to it from `docs/index.md`. The Documentation link in
-   `overrides/partials/header.html` currently goes straight to rug. Point it
-   to a project index when a second set of docs is available.
+1. Add its pages under `docs/<project>/`. `index.md` is the project's own front
+   page, as `docs/rug/index.md` is rug's.
+2. In `mkdocs.yml`, add a section for it under `nav:`, and an entry under
+   `extra.projects` for its links in the header.
+3. Add an `<article class="tb-project">` for it to `docs/index.md`.
 
 ## rug's version
 
@@ -25,10 +25,24 @@ Pushing to `main` deploys the site.
 `main.py` when the site is built. Pages that use it have `render_macros: true` in
 their front matter. Don't write the version out by hand.
 
-## rug's demo videos
+## rug's demos
 
-The recordings under `docs/assets/rug/` come from the rug repo. After
-re-recording there (`scripts/record-demos.sh`), bring them over with:
+Demos play as text, not video, so they are sharp at any size. The recordings
+are `docs/assets/rug/demo-*.json`, made by playing rug's own tapes against a
+real rug:
+
+```sh
+uv run scripts/record-text-demos.py ../rug              # all of them
+uv run scripts/record-text-demos.py ../rug demo-home    # one
+```
+
+Build rug and initialise its fixtures first; `scripts/record-demos.sh` in the
+rug repo does both. The longer session on the home page and rug's front page is
+`demos/demo-home.tape`, here.
+
+The MP4s are the fallback for a browser without JavaScript. `demo-agent` is only
+a video, because it is a real Claude Code session. After re-recording those in
+the rug repo, bring them over with:
 
 ```sh
 scripts/sync-rug-demos.sh ../rug

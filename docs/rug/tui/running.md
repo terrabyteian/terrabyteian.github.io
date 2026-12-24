@@ -6,7 +6,7 @@ fullscreens the output. `C` cancels — an interrupt first, not a hard kill, so
 terraform shuts down gracefully and releases its state lock.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-run.jpg" aria-label="Three plans running in parallel with live output, fullscreen, and a clean cancel">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-run.json" data-poster="0.3" poster="/assets/rug/demo-run.jpg" aria-label="Three plans running in parallel with live output, fullscreen, and a clean cancel">
     <source src="/assets/rug/demo-run.mp4" type="video/mp4">
   </video>
 </figure>

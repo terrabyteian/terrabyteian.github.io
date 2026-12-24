@@ -1,87 +1,94 @@
 ---
-description: Install rug, discover Terraform or OpenTofu root modules, and run commands across them in parallel from one terminal, by hand or with a coding agent.
+title: rug, one board for a whole Terraform repo
+description: rug gives you one board for every Terraform or OpenTofu module in your repo. Plan, read, apply exactly what you read, and work on state. Coding agents can use it too, but only you approve.
+render_macros: true
+hide:
+  - navigation
+  - toc
+  - footer
 ---
 
-# rug
+<div class="tb-home" markdown>
+<div class="tb-hero" markdown>
 
-Run Terraform or OpenTofu across multiple modules in parallel. rug finds root
-modules in your repo and shows the progress, output, and resource changes for
-each one. Use the terminal interface to review plans or [run headless](headless.md)
-in scripts and CI. A [coding agent](agents.md) can work in the same interface
-beside you, and only you can approve what it wants to apply.
+# Your whole Terraform repo on one board
 
-## Quick start
+rug is a terminal app for Terraform and OpenTofu. Plan every module together, apply exactly the plans you read, and work on state without leaving the board. Your coding agent can use it too, but changes to your infrastructure wait for your <kbd>y</kbd>.
 
-With Homebrew on Apple Silicon or Linux, install rug and list the modules
-under your current directory.
+<div class="tb-start" markdown>
+<div class="tb-install" markdown>
 
 ```sh
 brew install terrabyteian/tap/rug
-rug list
 ```
 
-Run `rug` to open the module picker. Press ++space++ to mark a module and
-`p` to plan the selection. If you need to initialize the modules first,
-press `i` and wait for initialization to finish before planning.
+</div>
 
-[Your first session :material-arrow-right:](getting-started.md){ .md-button .md-button--primary }
-[Other install options](installation.md){ .md-button }
+[Other installs](installation.md) [Docs](overview.md) [What’s new in <span class="tb-version">{{ rug_version }}</span>](changelog.md)
 
-<figure class="tb-demo">
-  <video data-autoplay muted loop playsinline controls poster="/assets/rug/demo-hero.jpg" aria-label="Eighteen terraform modules planned in parallel on the rug status board">
-    <source src="/assets/rug/demo-hero.mp4" type="video/mp4">
-  </video>
-</figure>
+</div>
+</div>
 
-## Work with your coding agent
+<video data-autoplay data-text="/assets/rug/demo-home.json" data-poster="0.86" class="tb-stage" controls muted playsinline preload="none" poster="/assets/rug/demo-hero.jpg" src="/assets/rug/demo-hero.mp4" aria-label="A rug session: eighteen modules are planned, one plan is read in full, a child module is targeted from the state explorer, and an apply requested through rug ctl is approved"></video>
 
-Tell your agent "open rug and plan the networking modules". The plans run on a
-board you can watch, and the agent reports what they would change. Say "apply the
-first one" and rug asks *you*: nothing changes until you press `y`. It works side
-by side in tmux, herdr, Rex or any other multiplexer, or with a rug you already
-have open in another terminal.
+<ol class="tb-chapters">
+  <li><button type="button" disabled><b>Plan the repo</b> Every module gets a row with its status and what would change.</button></li>
+  <li><button type="button" disabled><b>Read any of it</b> Each plan has its own output, never interleaved.</button></li>
+  <li><button type="button" disabled><b>Work on state</b> Browse resources, then target, taint or remove them.</button></li>
+  <li><button type="button" disabled><b>Let an agent ask</b> Its request waits in the header until you open it.</button></li>
+  <li><button type="button" disabled><b>Apply that plan</b> The one you were shown, not a new one.</button></li>
+</ol>
 
-<figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-agent.jpg" aria-label="A coding agent opens rug, plans three modules, and asks to apply one, which runs once the user approves it in rug">
-    <source src="/assets/rug/demo-agent.mp4" type="video/mp4">
-  </video>
-</figure>
+<section markdown>
+
+## Built for the part that can go wrong
+
+<dl class="tb-care">
+  <div><dt>What you read is what runs</dt><dd>Apply uses the saved plan. If a newer one lands while the dialog is open, rug shows it and asks again.</dd></div>
+  <div><dt>Plans aren’t left on disk</dt><dd>They can hold secrets. rug’s never get a path on your filesystem, and they’re gone when it exits, even after a crash.</dd></div>
+  <div><dt>Cancelling releases the lock</dt><dd>Cancel, quit or lose your ssh session, and Terraform gets an interrupt and time to shut down.</dd></div>
+  <div><dt>You can’t approve by accident</dt><dd>Only <kbd>y</kbd> confirms. Enter backs out, and pasted text or a burst of early keys is ignored.</dd></div>
+  <div><dt>Secrets stay masked</dt><dd>The state explorer hides sensitive values until you ask for them, one resource at a time.</dd></div>
+  <div><dt>Nothing to set up</dt><dd>It works on the directories you already have. No wrapper files, and no config needed.</dd></div>
+</dl>
+</section>
+
+<section class="tb-pair" markdown>
+<div markdown>
+
+## With your agent
+
+Install the skill once, then say “open rug and plan the networking modules”. The agent’s plans show up on your board, and it leaves your own plans and tasks alone.
+
+<div class="tb-install" markdown>
 
 ```sh
 rug skill install
 ```
 
-Run that once to teach your agents to use rug.
-[Working with coding agents](agents.md) covers what they can do and what stays
-yours.
+</div>
 
-<span id="highlights"></span>
+[How agents work in rug](agents.md)
 
-## Guides
+</div>
+<div markdown>
 
-| Task | Guide |
-| --- | --- |
-| Decide whether rug fits your workflow | [Why rug](why.md) |
-| Let a coding agent plan, and approve what it applies | [Coding agents](agents.md) |
-| Filter a large repo and mark modules | [Selecting modules](tui/selecting.md) |
-| Read live output and review resource counts | [Running commands](tui/running.md) |
-| Apply the exact plan you reviewed | [Cached plans](tui/cached-plans.md) |
-| Inspect individual resources and target a plan | [State explorer](tui/state-explorer.md) |
-| Stop running tasks and release locks | [Quitting](tui/quitting.md) |
-| Set concurrency or choose a binary | [Configuration](configuration.md) |
+## In CI
 
-## Reference
+The same engine runs without the interface. Output is prefixed by module, the summary goes to stderr, and a failed plan fails the job.
 
-- [CLI commands and flags](reference/cli.md)
-- [Keyboard shortcuts](reference/key-bindings.md)
-- [Module discovery rules](reference/modules.md)
-- [Frequently asked questions](faq.md)
-- [Changelog](changelog.md)
+<div class="tb-install" markdown>
 
-## License
+```sh
+rug --dir infra/ plan --all
+```
 
-rug is licensed under either of the
-[Apache License, Version 2.0](https://github.com/terrabyteian/rug/blob/master/LICENSE-APACHE)
-or the [MIT license](https://github.com/terrabyteian/rug/blob/master/LICENSE-MIT),
-at your option. The source is on
-[GitHub](https://github.com/terrabyteian/rug).
+</div>
+
+[Headless mode](headless.md)
+
+</div>
+</section>
+
+<p class="tb-not" markdown>rug doesn’t order modules by dependency, comment on pull requests or run on Windows. If you need those, [here’s when to use something else](why.md#when-rug-is-the-wrong-tool).</p>
+</div>

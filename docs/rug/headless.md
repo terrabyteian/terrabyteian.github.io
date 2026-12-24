@@ -8,7 +8,7 @@ The same engine without the UI: output streams with a per-module prefix, and
 the exit code tells CI what happened.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-headless.jpg" aria-label="rug list, then a filtered headless plan streaming per-module output">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-headless.json" data-poster="0.92" poster="/assets/rug/demo-headless.jpg" aria-label="rug list, then a filtered headless plan streaming per-module output">
     <source src="/assets/rug/demo-headless.mp4" type="video/mp4">
   </video>
 </figure>

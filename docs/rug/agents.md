@@ -80,7 +80,7 @@ asking for the same thing again returns the open request. Resetting the session
 ## What stays yours
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-ctl.jpg" aria-label="rug ctl adds a module to the user's board, is refused a plan the user made, and asks for a destroy that the user declines">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-ctl.json" data-poster="0.74" poster="/assets/rug/demo-ctl.jpg" aria-label="rug ctl adds a module to the user's board, is refused a plan the user made, and asks for a destroy that the user declines">
     <source src="/assets/rug/demo-ctl.mp4" type="video/mp4">
   </video>
 </figure>

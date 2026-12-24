@@ -19,7 +19,7 @@ then `*` to mark every match. With no marks, ++enter++ opens the highlighted
 module.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-select.jpg" aria-label="Filtering the module list live, multi-selecting, and folding the tree by depth">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-select.json" data-poster="0.3" poster="/assets/rug/demo-select.jpg" aria-label="Filtering the module list live, multi-selecting, and folding the tree by depth">
     <source src="/assets/rug/demo-select.mp4" type="video/mp4">
   </video>
 </figure>

@@ -6,7 +6,7 @@ it will use and how old it is. If a new plan lands while the dialog is open,
 rug shows it and asks again. No drift between what you reviewed and what ships.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-cached-plan.jpg" aria-label="Planning a module, then applying the cached plan it produced">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-cached-plan.json" data-poster="0.6" poster="/assets/rug/demo-cached-plan.jpg" aria-label="Planning a module, then applying the cached plan it produced">
     <source src="/assets/rug/demo-cached-plan.mp4" type="video/mp4">
   </video>
 </figure>

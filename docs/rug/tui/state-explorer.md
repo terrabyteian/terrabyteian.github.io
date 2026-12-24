@@ -5,7 +5,7 @@ module, tainted resources flagged, `/` filtering by address, and ++enter++ to
 inspect any resource's attributes as highlighted JSON.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-explorer.jpg" aria-label="Browsing 48 state resources grouped by module, filtering, and inspecting one">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-explorer.json" data-poster="0.3" poster="/assets/rug/demo-explorer.jpg" aria-label="Browsing 48 state resources grouped by module, filtering, and inspecting one">
     <source src="/assets/rug/demo-explorer.mp4" type="video/mp4">
   </video>
 </figure>
@@ -34,7 +34,7 @@ dialog counts every resource a module address covers, including those a filter
 hides.
 
 <figure class="tb-demo">
-  <video controls muted loop playsinline preload="none" poster="/assets/rug/demo-targeted.jpg" aria-label="Selecting a whole child module in the explorer and running a targeted plan and apply">
+  <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-targeted.json" data-poster="0.22" poster="/assets/rug/demo-targeted.jpg" aria-label="Selecting a whole child module in the explorer and running a targeted plan and apply">
     <source src="/assets/rug/demo-targeted.mp4" type="video/mp4">
   </video>
 </figure>
