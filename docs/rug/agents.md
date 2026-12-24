@@ -105,7 +105,7 @@ for you, and declining it exits `4`.*
 - **Your session.** Tasks started through `rug ctl` appear on the Run board,
   tagged `·ctl`. With no session yet, their modules become one. Otherwise a
   module your session lacks joins as a *guest row*, marked `+`: the `Shift`
-  keys work on it, but lowercase keys skip it unless you mark it, and it
+  keys and `C` work on it, but lowercase keys skip it unless you mark it, and it
   doesn't stop `Enter` from resuming your session.
 
 ## Commands
@@ -130,7 +130,7 @@ rug ctl apply 1 --wait               # ask you to apply plan 1, and wait for it
 | `apply <plan id>…` | Ask you to apply exactly these cached plans |
 | `destroy <module>…` | Ask you to destroy |
 | `init --upgrade <module>…` | Ask you to run `init -upgrade` |
-| `unlock <module>…` | Ask you to force-unlock. Refused if rug knows of no lock, or if the lock is on local state, which can't be force-unlocked |
+| `unlock <module>…` | Ask you to force-unlock. Refused if rug knows of no lock (`no_lock`), or if the lock is on local state (`local_lock`) or in the `pg` backend (`postgres_lock`): [those can't be force-unlocked](tui/running.md#force-unlock) |
 | `cancel <id>…` | Interrupt tasks that `rug ctl` started, or take back requests |
 | `show <module>` | Put the module's output on your screen |
 
@@ -140,7 +140,8 @@ One unknown module name, or one module that already has a task queued behind
 a running one, refuses the whole command and starts nothing.
 
 Module names are exactly as `rug ctl modules` prints them. `--json` prints the
-answer as one JSON value, and escape codes are always removed from task output.
+answer as one JSON value, with a code such as `postgres_lock` if rug refused, and escape
+codes are always removed from task output.
 
 ### Which rug it talks to
 

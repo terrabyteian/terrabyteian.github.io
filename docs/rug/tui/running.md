@@ -27,7 +27,8 @@ Press `c` to clear the subset and plan all three with `p`.
 The bold totals in the header count active, failed and successful tasks
 across the session. Follow the shaded row down to the **Output** divider
 to check the module, command and status for the output you’re reading.
-Press `?` to see all shortcuts, including any that don’t fit in the footer.
+Press `?` to see all shortcuts, including any that don’t fit in the footer. In a small
+window that list scrolls with `j` and `k`.
 
 ++esc++ returns to Select while tasks keep running; ++tab++ jumps back into the
 running session.
@@ -71,7 +72,8 @@ keys can confirm something you have not seen.
 
 `C` cancels the tasks in scope, running and queued, that are not being cancelled yet.
 When all of them are, it offers to kill them instead, which can leave a state lock
-behind.
+behind. With the cursor on a `+` [guest row](../agents.md#what-stays-yours) and nothing
+marked, it acts on that row alone.
 
 ## Never waits on a prompt
 
@@ -88,8 +90,9 @@ the current selection and `Y` copies the whole output of the highlighted task.
 
 Selected text is copied two ways at once: to the system clipboard, and as an
 OSC 52 escape so the copy also works over SSH and inside tmux
-(`set -g set-clipboard on`) or zellij, provided your terminal supports OSC 52.
-To use the terminal emulator's native selection instead, hold ++shift++ while
+(`set -g set-clipboard on`, or `set -g allow-passthrough on`) or zellij, provided your
+terminal supports OSC 52. On an X11 desktop without a clipboard manager, what you copied
+is gone once you quit rug, as with any other program there. To use the terminal emulator's native selection instead, hold ++shift++ while
 dragging. A plain click (no drag) never starts a selection — it only clears the
 current one.
 
@@ -105,8 +108,16 @@ the end.
 after a confirm. rug learns of a lock from a task that failed on it, so if `U` says it
 has seen none, run a plan to be sure.
 
-A lock on local state can't be force-unlocked. `U` shows who holds it, and it goes
-away when that process ends.
+Two kinds of lock can't be force-unlocked. They go away when the process that holds them
+ends, and then you can just run the command again:
+
+- **On local state.** `U` shows who holds it.
+- **In the `pg` backend.** Postgres doesn't say who holds it, so `U` shows
+  `holder unknown`.
+
+`holder unknown` can also show for an `http` backend, because terraform doesn't always
+print who holds the lock. You can force-unlock that one, but first make sure that nobody
+is still using it.
 
 The full list of keys is in the
 [key bindings reference](../reference/key-bindings.md#run-screen).

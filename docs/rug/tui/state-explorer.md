@@ -2,7 +2,7 @@
 
 Press `s` on any module to open the state explorer: resources grouped by child
 module, tainted resources flagged, `/` filtering by address, and ++enter++ to
-inspect any resource's attributes as highlighted JSON.
+inspect any resource's attributes as highlighted JSON. `?` lists the keys.
 
 <figure class="tb-demo">
   <video controls muted loop playsinline preload="none" data-text="/assets/rug/demo-explorer.json" data-poster="0.3" poster="/assets/rug/demo-explorer.jpg" aria-label="Browsing 48 state resources grouped by module, filtering, and inspecting one">

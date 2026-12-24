@@ -3,6 +3,47 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.19.1 { #v0.19.1 }
+
+*December 24, 2026*
+
+Fixes only. Upgrade if you use `rug apply` or `rug destroy` without `-y`: they could
+skip a module that had changes.
+
+- A plan with changes is no longer read as having none. If an output value or a
+  warning had a line like `No changes.` in it, rug could take that for the plan's
+  result, and `rug apply` then [skipped the module](headless.md#reviewing-before-an-apply).
+  It took an unusual value, with a carriage return in it, or a warning printed with
+  `-no-color`.
+- The counts after an apply are what terraform reports. A multi-line output value
+  that looked like a summary could replace them, on the board and in the headless
+  summary.
+- `-detailed-exitcode` in `TF_CLI_ARGS_plan` or `TF_CLI_ARGS`
+  [no longer makes a plan with changes fail](headless.md#extra-arguments). `rug apply`
+  stopped before its question, and the TUI kept no plan to apply.
+- [`U`](tui/running.md#force-unlock) no longer offers to clear locks it can't clear, or
+  names the wrong holder:
+    - A lock in the `pg` backend can't be force-unlocked. rug said that it had worked
+      while the state stayed locked. `rug ctl unlock` now refuses with `postgres_lock`.
+    - With the `http` backend, a lock that someone else held could show as your own plan
+      from seconds ago. It now says `holder unknown` if terraform doesn't say who has it.
+    - A lock on local state that is already gone is no longer offered. Run the command
+      again.
+- `rug exec state list --filter vpc` is [an error](reference/cli.md#rug-exec). The filter
+  went to terraform, and the command ran in every module. Put rug's flags before the
+  subcommand.
+- `C` on a `+` row, one that [an agent](agents.md#what-stays-yours) added to your board,
+  cancels that row. It used to offer to cancel all the others.
+- [Copying](tui/running.md#copying-output) works inside tmux with only
+  `set-clipboard on`, and on an X11 desktop without a clipboard manager.
+- In a small window the help scrolls, and key hints that don't fit are left out whole
+  instead of being cut off. The [state explorer](tui/state-explorer.md) has its own help
+  on `?`.
+- `PgUp` and `PgDn` in the state explorer no longer skip lines, in a resource's
+  attributes or in a filtered list.
+- Closing the terminal while `rug apply` or `rug destroy` waits for your answer
+  [exits `129`](headless.md#exit-codes), not `1`. As before, nothing is applied.
+
 ## 0.19.0 { #v0.19.0 }
 
 *December 24, 2026*

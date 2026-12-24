@@ -29,7 +29,8 @@ the exit code tells CI what happened.
 | `list` | prints the config file in use and discovered modules, then exits | takes `--filter` and `--exclude`, to preview what they select; names any skipped [git worktrees](reference/modules.md#git-worktrees) on stderr |
 
 `exec` runs anything the binary supports — `rug exec validate --all`, for
-example.
+example. Put rug's own flags before the subcommand's arguments: see
+[`rug exec`](reference/cli.md#rug-exec).
 
 ## Flags
 
@@ -106,8 +107,9 @@ Before `--`, `--parallelism` and `--exclude` are about modules. After it,
 OpenTofu's `-exclude=ADDRESS` leaves out a resource.
 
 `rug plan` refuses `-detailed-exitcode`. It makes terraform exit `2` when a plan has
-changes, which rug would report as a failure. `-json` works, but leaves the resource
-counts out of the summary.
+changes, which rug would report as a failure. If the flag is in `TF_CLI_ARGS_plan` or
+`TF_CLI_ARGS`, rug turns it off for every plan it runs, in the TUI too. `-json` works,
+but leaves the resource counts out of the summary.
 
 ### With `apply` and `destroy`
 
@@ -225,7 +227,8 @@ code from the table above. Tasks that had not started yet never start.
 
 The same goes for the plans that `apply` and `destroy` make first: after a signal
 nothing is applied. At the confirmation prompt a signal ends rug at once, with the
-same exit code.
+same exit code. Closing the terminal there exits `129`, even if you had typed `y` but not
+pressed ++enter++.
 
 !!! warning "A second signal is a hard kill"
 

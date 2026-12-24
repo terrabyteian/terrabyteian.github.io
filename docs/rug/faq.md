@@ -116,8 +116,9 @@ you confirm.
 rug learns of a lock from a task that failed on it. If `U` says it has seen none,
 run a plan: if there is a lock, that plan fails on it and `U` can then clear it.
 
-A lock on local state can't be force-unlocked. It goes away when the process that
-holds it ends, and `U` shows who that is.
+A lock on local state or in the `pg` backend can't be force-unlocked. It goes away when
+the process that holds it ends; then run the command again. `U` shows who holds a local
+one, but Postgres doesn't say. See [Force-unlock](tui/running.md#force-unlock).
 
 Locks are left behind only by a hard kill: a second cancel, a third `q`, or a
 second signal to a headless run. A single cancel or quit lets terraform

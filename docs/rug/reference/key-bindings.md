@@ -1,5 +1,9 @@
 # Key bindings
 
+`?` lists the keys of the view you are in. If they don't all fit, `j` / `k`, `PgUp` /
+`PgDn`, `g` / `G` or the mouse wheel scroll the list; any other key closes it. The hints
+at the bottom of a view show fewer keys in a narrow terminal.
+
 ## Select screen
 
 | Key | Action |
@@ -41,7 +45,7 @@
 | `i` / `p` / `a` / `d` | Init / plan / apply / destroy (subset, or all if none marked; a `+` [guest row](../agents.md#what-stays-yours) only if marked) |
 | `I` / `P` / `A` / `D` | Same, highlighted row only |
 | `u` / `U` | Init `-upgrade` / force-unlock |
-| `C` | Cancel the running and queued tasks in scope; once all are cancelling, offer to kill them |
+| `C` | Cancel the running and queued tasks in scope (subset, or all if none marked; with none marked on a `+` [guest row](../agents.md#what-stays-yours), just that row); once all are cancelling, offer to kill them |
 | `o` | Review the oldest request from [`rug ctl`](../agents.md#approve-what-an-agent-asks-for) |
 | `x` | Clear completed task history |
 | Mouse drag | Select output text (copied to clipboard on release) |
@@ -76,6 +80,7 @@
 | `t` | Taint (module selections expand to member resources; data sources skipped) |
 | `D` | Remove from state (`state rm`, accepts module addresses) |
 | `r` | Refresh state |
+| `?` | Help |
 | `Esc` | Clear the applied filter, then close |
 | `q` | Close |
 

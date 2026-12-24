@@ -60,19 +60,31 @@ See [Extra arguments](../headless.md#extra-arguments).
 ### `rug exec`
 
 ```
-rug exec [OPTIONS] <SUBCOMMAND> [-- <ARGS>...]
+rug exec [OPTIONS] <SUBCOMMAND> [ARGS]...
 ```
 
 Runs any subcommand the binary supports on the matching modules. It takes
 `--filter`, `--exclude`, `--all` and `--parallelism` like the commands above.
 
-Arguments for the subcommand go after `--`:
+Arguments for the subcommand go after `--`. You can leave the `--` out if the first one
+is not a flag:
 
 ```sh
 rug exec validate --all
 rug exec plan --filter vpc -- -var-file=prod.tfvars
-rug exec state --all -- list
+rug exec --filter vpc state list
 ```
+
+rug's own options go before those arguments. After them they are an error, because
+terraform would get the filter and every module would run:
+
+```
+$ rug exec state list --filter vpc
+Error: --filter is after the arguments for `state`, where rug doesn't read it; put it before `state`, or put `--` before `state` to pass it to terraform
+```
+
+If terraform has an option of the same name and you mean that one, put `--` before the
+subcommand.
 
 !!! warning
 
@@ -130,4 +142,6 @@ See [Headless mode](../headless.md#exit-codes) for details.
 
 Tasks inherit the rest of rug's environment, so terraform's own variables
 (`TF_VAR_*`, `TF_CLI_ARGS_*`, `TF_WORKSPACE`) and your cloud credentials reach
-every task.
+every task. The one thing rug overrides is
+[`-detailed-exitcode`](../headless.md#extra-arguments) in `TF_CLI_ARGS_plan` or
+`TF_CLI_ARGS`.
