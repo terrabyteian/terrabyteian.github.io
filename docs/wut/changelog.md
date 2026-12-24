@@ -3,6 +3,25 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/wut/releases).
 
+## 0.2.0 { #v0.2.0 }
+
+*December 24, 2026*
+
+A second screen for [temperatures](reading.md#temperatures), fans and power. Press ++t++ to
+swap to it and back.
+
+- Every part that has a sensor gets a row: temperature now, lowest and highest,
+  and the last four minutes. Its limit and what it draws are there where the
+  system reports them. ++enter++ shows each sensor of a part.
+- The usage screen shows the CPU and GPU temperature, and the top line names a
+  part that is near its limit.
+- NVIDIA cards on Linux now have a GPU line, with load and memory.
+- `wut --temperatures` (or `-t`) starts on the new screen, and `wut --once` prints
+  temperatures, fans and power too.
+
+The Linux sensors and NVIDIA cards have only been tested against simulated
+hardware so far. If a reading looks wrong, [open an issue](https://github.com/terrabyteian/wut/issues).
+
 ## 0.1.1 { #v0.1.1 }
 
 *December 24, 2026*

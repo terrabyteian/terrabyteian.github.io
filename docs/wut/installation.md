@@ -58,6 +58,7 @@ Intel Mac build.
 wut                    # live, 4 refreshes per second
 wut --interval 1000    # once per second
 wut --once             # one plain-text report, then exit
+wut --temperatures     # start with the temperatures
 ```
 
 `--interval` is in milliseconds, from 50 to 10000. Press ++question++ for the
