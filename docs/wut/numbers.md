@@ -48,14 +48,13 @@ than it is.
 
 === "macOS"
 
-    macOS doesn't let a normal user read the usage of other users' processes,
-    WindowServer included. The kernel does keep totals per service that anyone
-    may read, and wut gets live CPU and disk use from those.
+    macOS doesn't give a normal user the usage of other users' processes,
+    WindowServer included, the usual way. The kernel also keeps an account of what
+    each process uses, which anyone may read. wut gets their CPU time and memory from
+    there, as live as those of your own processes.
 
-    Where a few hidden processes share one total (the kernel and `launchd`, for
-    example), it is split in the proportions `top` last saw, and their disk use
-    is shown as `–`. Their memory comes from a `top` in the background, every ten
-    seconds.
+    Disk use is only known per service. Where a few hidden processes share one (the
+    kernel and `launchd`, for example), it is shown as `–`.
 
 === "Linux"
 
@@ -75,7 +74,7 @@ one core:
 
 | | About 4–5 refreshes per second | 1 per second |
 |---|---|---|
-| wut | 2.0% | 1.1% |
+| wut | 1.5% | 0.9% |
 | htop | 2.3% | 0.5% |
 | top | | 7.9% |
 

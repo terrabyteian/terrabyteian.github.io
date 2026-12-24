@@ -49,7 +49,7 @@ brew install terrabyteian/tap/wut
   <div><dt>Rows hold still</dt><dd>While you move through the list its order is frozen, so you stop the process you meant.</dd></div>
   <div><dt>Names you recognise</dt><dd>Browser helpers count towards their browser, and a script is called by its name, not “node”.</dd></div>
   <div><dt>Why the fan is on</dt><dd>Press <kbd>t</kbd> for the temperature of every part, the fans, and the apps keeping the CPU busy.</dd></div>
-  <div><dt>Light on its feet</dt><dd>About 2% of one core with a thousand processes. The title line shows what it uses right now.</dd></div>
+  <div><dt>Light on its feet</dt><dd>About 1.5% of one core with a thousand processes. The title line shows what it uses right now.</dd></div>
 </dl>
 </section>
 
@@ -58,7 +58,7 @@ brew install terrabyteian/tap/wut
 
 ## Without root
 
-wut runs as you. On macOS it still shows live CPU use for system services such as WindowServer, which the system won’t report one process at a time.
+wut runs as you. On macOS it still shows live CPU and memory use for system processes such as WindowServer, which most tools can only read with <code>sudo</code>.
 
 [Where the numbers come from](numbers.md)
 
