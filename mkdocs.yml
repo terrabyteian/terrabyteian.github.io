@@ -56,6 +56,11 @@ extra:
         - [docs, rug/overview/]
         - [agents, rug/agents/]
         - [changelog, rug/changelog/]
+    - name: wut
+      url: wut/
+      links:
+        - [docs, wut/reading/]
+        - [changelog, wut/changelog/]
   social:
     - icon: fontawesome/brands/github
       link: https://github.com/terrabyteian
@@ -107,3 +112,9 @@ nav:
           - Module discovery: rug/reference/modules.md
       - FAQ: rug/faq.md
       - Changelog: rug/changelog.md
+  - wut:
+      - wut/index.md
+      - Installation: wut/installation.md
+      - Reading the screen: wut/reading.md
+      - Where the numbers come from: wut/numbers.md
+      - Changelog: wut/changelog.md

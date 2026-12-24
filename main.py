@@ -8,8 +8,9 @@ from pathlib import Path
 
 
 def define_env(env):
-    # The newest changelog entry is the one place a rug version is written.
-    changelog = Path(env.project_dir, "docs/rug/changelog.md").read_text()
-    env.variables["rug_version"] = "v" + re.search(
-        r"^## (\d+\.\d+\.\d+) ", changelog, re.MULTILINE
-    ).group(1)
+    # The newest changelog entry is the one place a project's version is written.
+    for project in ("rug", "wut"):
+        changelog = Path(env.project_dir, f"docs/{project}/changelog.md").read_text()
+        env.variables[f"{project}_version"] = "v" + re.search(
+            r"^## (\d+\.\d+\.\d+) ", changelog, re.MULTILINE
+        ).group(1)

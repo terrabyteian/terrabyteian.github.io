@@ -19,9 +19,10 @@ Pushing to `main` deploys the site.
    `extra.projects` for its links in the header.
 3. Add an `<article class="tb-project">` for it to `docs/index.md`.
 
-## rug's version
+## Versions
 
-`{{ rug_version }}` is the newest entry in `docs/rug/changelog.md`, read by
+`{{ rug_version }}` and `{{ wut_version }}` are the newest entries in
+`docs/rug/changelog.md` and `docs/wut/changelog.md`, read by
 `main.py` when the site is built. Pages that use it have `render_macros: true` in
 their front matter. Don't write the version out by hand.
 
@@ -47,3 +48,14 @@ the rug repo, bring them over with:
 ```sh
 scripts/sync-rug-demos.sh ../rug
 ```
+
+## wut's demo
+
+`docs/assets/wut/demo.json` is recorded in a container with a workload of its own
+(`demos/wut/`), because wut shows everything that runs on the machine:
+
+```sh
+uv run scripts/record-wut-demo.py ../wut
+```
+
+`demo.jpg` is a still of it, for browsers without JavaScript.

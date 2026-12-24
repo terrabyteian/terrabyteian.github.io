@@ -24,7 +24,7 @@ brew install terrabyteian/tap/rug
 
 </div>
 
-[Other installs](installation.md) [Docs](overview.md) [What’s new in <span class="tb-version">{{ rug_version }}</span>](changelog.md)
+[Other installs](installation.md) [Docs](overview.md) [What’s new in <span class="tb-version" data-repo="rug">{{ rug_version }}</span>](changelog.md)
 
 </div>
 </div>

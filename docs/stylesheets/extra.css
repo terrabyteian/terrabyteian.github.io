@@ -206,7 +206,7 @@ body:has(.tb-home) .md-grid { max-width: 58rem }
 .md-typeset .tb-home .tb-more { margin-top: 1rem; font-size: .75rem }
 
 /* The parts of the recording. Each one jumps to its moment. */
-.md-typeset ol.tb-chapters:not([hidden]) { list-style: none; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0 1.2rem; margin: .9rem 0 0; padding: 0 }
+.md-typeset ol.tb-chapters:not([hidden]) { list-style: none; display: grid; grid-template-columns: repeat(var(--n,5),minmax(0,1fr)); gap: 0 1.2rem; margin: .9rem 0 0; padding: 0 }
 .md-typeset ol.tb-chapters li { margin: 0 }
 .tb-chapters button { display: block; width: 100%; height: 100%; padding: .6rem 0 0; border-top: 2px solid var(--line); text-align: left; font-size: .68rem; line-height: 1.5; color: var(--muted); cursor: pointer }
 .tb-chapters button:disabled { cursor: default }

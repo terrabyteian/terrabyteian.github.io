@@ -1,5 +1,5 @@
-// Plays rug's demos. Each demo-*.json is what a terminal showed, recorded by
-// scripts/record-text-demos.py, so it is drawn as text and is sharp at any size.
+// Plays the demos. Each demo-*.json is what a terminal showed, recorded by
+// scripts/record-*-demo*.py, so it is drawn as text and is sharp at any size.
 // A <video> with the same name stands in for it until then, or if it can't load.
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const ICONS = {
@@ -114,11 +114,10 @@ for (const video of document.querySelectorAll("video[data-autoplay], .tb-demo vi
   }).catch(() => {});
 }
 
-// The build takes rug's version from the changelog. This covers the time between
-// a release and the next deploy.
-const version = document.querySelector(".tb-version");
-if (version) {
-  fetch("https://api.github.com/repos/terrabyteian/rug/releases/latest")
+// The build takes versions from the changelogs. This covers the time between a
+// release and the next deploy.
+for (const version of document.querySelectorAll(".tb-version[data-repo]")) {
+  fetch(`https://api.github.com/repos/terrabyteian/${version.dataset.repo}/releases/latest`)
     .then((response) => response.ok ? response.json() : {})
     .then(({ tag_name }) => {
       if (/^v\d+\.\d+\.\d+$/.test(tag_name)) version.textContent = tag_name;
