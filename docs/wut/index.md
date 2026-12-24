@@ -48,7 +48,7 @@ brew install terrabyteian/tap/wut
   <div><dt>Fresh, not jumpy</dt><dd>The screen updates four times a second. Rates are averages over the last second, however fast you refresh.</dd></div>
   <div><dt>Rows hold still</dt><dd>While you move through the list its order is frozen, so you stop the process you meant.</dd></div>
   <div><dt>Names you recognise</dt><dd>Browser helpers count towards their browser, and a script is called by its name, not “node”.</dd></div>
-  <div><dt>Light on its feet</dt><dd>About 3% of one core with a thousand processes. The title line shows what it uses right now.</dd></div>
+  <div><dt>Light on its feet</dt><dd>About 2% of one core with a thousand processes. The title line shows what it uses right now.</dd></div>
 </dl>
 </section>
 

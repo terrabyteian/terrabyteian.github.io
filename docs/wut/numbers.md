@@ -6,6 +6,9 @@ The kernel's own counters of CPU time per process, read at every refresh and
 averaged over the last second. A faster refresh makes the screen fresher, not
 noisier.
 
+Processes that have been idle for a few seconds are read once a second, or twice
+when something is using CPU time that the others don't explain.
+
 What the cores were busy with is compared with what all visible processes used.
 The difference is shown as **short-lived processes** instead of being dropped.
 
@@ -50,8 +53,8 @@ one core:
 
 | | About 4–5 refreshes per second | 1 per second |
 |---|---|---|
-| wut | 3.0% | 1.1% |
-| htop | 2.4% | 0.5% |
+| wut | 2.0% | 1.1% |
+| htop | 2.3% | 0.5% |
 | top | | 7.9% |
 
-htop is lighter. It shows less about processes it isn't allowed to read.
+htop is lighter at one refresh a second. It shows less about processes it isn't allowed to read.
