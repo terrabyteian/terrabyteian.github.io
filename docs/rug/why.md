@@ -17,8 +17,10 @@ once, and act on the results without leaving the terminal.
 - **Parallel runs you can read.** Each module gets a row with its status,
   timing and resource counts, and its own output. Nothing is interleaved.
 - **Review, then apply that plan.** A plan you have looked at is the plan that
-  gets applied, not a fresh one made a minute later. See
-  [Cached plans](tui/cached-plans.md).
+  gets applied, not a fresh one made a minute later. `rug apply` on the command
+  line works the same way: it plans, shows the changes and asks. See
+  [Cached plans](tui/cached-plans.md) and
+  [Reviewing before an apply](headless.md#reviewing-before-an-apply).
 - **Safe to stop.** Cancelling, quitting, a CI timeout or a dropped ssh session
   interrupts terraform the way one ++ctrl+c++ would, so it releases its state
   locks. See [Quitting](tui/quitting.md).

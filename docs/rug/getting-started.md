@@ -66,8 +66,11 @@ add, change and destroy.
 
 ## 5. Review
 
-Highlight a module and press ++enter++ to read its plan in full. ++esc++
-returns to the board.
+Highlight a module and press ++enter++ to read its plan in full. `/` searches it,
+and ++esc++ returns to the board.
+
+If a plan failed, `f` jumps to it. Once you have fixed the cause, `P` plans that
+module again.
 
 Each successful plan is saved, and its module is badged `P:` followed by the
 plan's age. That saved plan is what an apply will use.
@@ -78,8 +81,9 @@ rug does not know which modules depend on which, so apply in the order your
 infrastructure needs. Here the network comes first.
 
 Highlight `network` and press `A`. The capital letter means "this row only";
-lowercase `a` would apply the whole session. A dialog shows the plan that will
-be applied and how old it is. Press `y` to confirm.
+lowercase `a` would apply the whole session. A dialog shows what the plan
+will change and how old it is, and warns if you have edited files since. Press `y`
+to confirm.
 
 When it finishes, do the same for `cluster`, then mark both apps with
 ++space++. Check that the Run header says `2/4 selected`, then press `a`
@@ -103,8 +107,11 @@ Every step above has a headless equivalent, for scripts and CI:
 ```sh
 rug --dir infra/ init --all
 rug --dir infra/ plan --all
-rug --dir infra/ apply --filter network -y
+rug --dir infra/ apply --filter network
 ```
+
+`apply` plans first, shows what would change and asks. In CI, where nobody can
+answer, add `-y` to apply without asking.
 
 See [Headless mode](headless.md) for the output format and exit codes.
 

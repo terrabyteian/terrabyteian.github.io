@@ -32,15 +32,45 @@ Press `?` to see all shortcuts, including any that don’t fit in the footer.
 ++esc++ returns to Select while tasks keep running; ++tab++ jumps back into the
 running session.
 
+## One task per module
+
+One task runs per module at a time, and one more can wait behind it. The row shows
+the running one until it is done, with what comes next beside it: `apply +plan`
+(just `+` in a narrow terminal).
+
+## Retrying what failed
+
+`f` and `F` jump to the next and previous failed module. `!` marks all of them, so
+your next `p` or `a` retries just those. Press `!` again to unmark them.
+
+If a task fails and another one takes over its row, one you had queued or
+[a coding agent](../agents.md)'s, the row keeps a red `✗destroy`, and `e` shows what
+the failed task printed. The mark goes away when the same command finishes there, or
+when you start something else in that module yourself.
+
+## Searching the output
+
+`/` searches the highlighted module's output, in the output pane and in fullscreen.
+It ignores case. ++enter++ keeps the search, `n` and `N` go to the next and previous
+match, and ++esc++ clears it.
+
+The count (`3/17`) grows while output streams in, and the pane stays on the match
+instead of following: scroll down to the end to follow again. With wrap off, a line
+whose match is past the right edge is shifted to show it.
+
+A kept search stays on when you move to another module, so you can look for the same
+resource in each; press `n` to go to its first match there. In a terminal too short
+for the output pane (under 15 rows), searching opens fullscreen output.
+
 ## Confirming and cancelling
 
 Only `y` confirms a dialog; any other key, ++enter++ included, backs out. Keys
 that arrive before a dialog has been on screen for a moment are dropped, and
-pasted text only goes into a filter, so neither a paste nor a fast burst of
+pasted text only goes into a filter or search, so neither a paste nor a fast burst of
 keys can confirm something you have not seen.
 
-`C` interrupts the tasks in scope that have not been interrupted yet. When all
-of them have been, it offers to kill them instead, which can leave a state lock
+`C` cancels the tasks in scope, running and queued, that are not being cancelled yet.
+When all of them are, it offers to kill them instead, which can leave a state lock
 behind.
 
 ## Never waits on a prompt
@@ -63,12 +93,20 @@ To use the terminal emulator's native selection instead, hold ++shift++ while
 dragging. A plain click (no drag) never starts a selection — it only clears the
 current one.
 
+While text is selected the pane holds still; ++esc++ or a click lets it follow the
+output again. It also stays put once you have scrolled up, until you scroll back to
+the end.
+
 `w` toggles output wrap, which breaks lines at character boundaries.
 
 ## Force-unlock
 
-`U` reads the lock's holder and id from the module's state lock and clears it
-after a confirm.
+`U` shows who holds the state lock, for which operation and since when, and clears it
+after a confirm. rug learns of a lock from a task that failed on it, so if `U` says it
+has seen none, run a plan to be sure.
+
+A lock on local state can't be force-unlocked. `U` shows who holds it, and it goes
+away when that process ends.
 
 The full list of keys is in the
 [key bindings reference](../reference/key-bindings.md#run-screen).

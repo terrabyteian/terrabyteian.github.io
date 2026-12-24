@@ -34,14 +34,16 @@ applying a saved plan.
 
 `TF_VAR_<name>` variables work the same way and have no such catch.
 
-**`rug exec`.** Headless only. Everything after `--` goes to the subcommand
-untouched:
+**After `--`.** Headless only. Every command that runs terraform passes on what
+follows `--`:
 
 ```sh
-rug exec plan --filter vpc -- -var-file=prod.tfvars -lock=false
+rug plan --filter vpc -- -var-file=prod.tfvars -lock=false
 ```
 
-rug's own flags (`--filter`, `--all`) must come before the `--`.
+rug's own flags (`--filter`, `--all`) must come before the `--`. See
+[Extra arguments](headless.md#extra-arguments) for what `apply` and `destroy` do
+with them.
 
 ## Can my coding agent use rug?
 
@@ -73,6 +75,17 @@ TF_WORKSPACE=staging rug plan --all
 The [state explorer](tui/state-explorer.md) shows the same workspace: the one
 in `TF_WORKSPACE`, or else the one last chosen with `workspace select`.
 
+## Why doesn't rug find my modules?
+
+Run `rug list` in the directory you start rug from. There are two common reasons:
+
+- **They are library modules.** rug runs a module once it has a `backend` or
+  `cloud` block, a lock file or local state. See
+  [What counts as a module](reference/modules.md#what-counts-as-a-module).
+- **They are in a git worktree.** rug doesn't look inside linked worktrees below
+  the start directory. Start it in the worktree instead. See
+  [Git worktrees](reference/modules.md#git-worktrees).
+
 ## Does rug work with terragrunt?
 
 No. rug discovers directories that contain terraform configuration files and
@@ -96,9 +109,15 @@ an error in the task's output. Set the variable, or load the key into
 ## A run left a state lock behind. How do I clear it?
 
 On the Select screen, clear any marks, highlight the module and press `U`. On
-the Run screen, `U` covers the marked rows, or every locked module if none are
-marked. rug reads the lock's id and holder and
-clears it after you confirm.
+the Run screen, `U` covers the marked rows, or all of them if none are marked. rug
+shows who holds the lock, for which operation and since when, and clears it after
+you confirm.
+
+rug learns of a lock from a task that failed on it. If `U` says it has seen none,
+run a plan: if there is a lock, that plan fails on it and `U` can then clear it.
+
+A lock on local state can't be force-unlocked. It goes away when the process that
+holds it ends, and `U` shows who that is.
 
 Locks are left behind only by a hard kill: a second cancel, a third `q`, or a
 second signal to a headless run. A single cancel or quit lets terraform
@@ -113,8 +132,8 @@ when rug exits. See
 ## How many tasks run at once?
 
 Four by default, across all modules. Change it with
-[`parallelism`](configuration.md#rugtoml) in `rug.toml`. A single module never
-runs two tasks at the same time.
+[`parallelism`](configuration.md#rugtoml) in `rug.toml`, or with `--parallelism`
+for one headless run. A single module never runs two tasks at the same time.
 
 ## Which platforms are supported?
 

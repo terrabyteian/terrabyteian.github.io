@@ -60,7 +60,8 @@ Each makes a request with an id such as `r3`, and rug's header shows
 `1 request · o to review`. Nothing pops up over your work.
 
 1. On Select or Run, `o` opens the oldest request in the usual confirm dialog.
-   For an apply it shows each plan's id and what the plan would change.
+   For an apply it shows each plan's id and what the plan would change, and
+   warns if files have changed since.
 2. `y` runs it, `n` declines it, and any other key closes the dialog and leaves
    the request open.
 
@@ -96,9 +97,9 @@ for you, and declining it exits `4`.*
 - **Your tasks.** `cancel` only interrupts tasks started through `rug ctl`. It
   never kills: cancelling a task twice does nothing the second time.
 - **Your screen.** `show` and `--show` leave it alone if you pressed a key in
-  the last two seconds, or have a dialog, a filter, selected output text,
-  fullscreen output or the state explorer open. `plan --show` and `init --show`
-  still start their tasks. `refresh` keeps your marks and cursor where they are,
+  the last two seconds, or have a dialog, a filter, the search field, selected
+  output text, fullscreen output or the state explorer open. `plan --show` and
+  `init --show` still start their tasks. `refresh` keeps your marks and cursor where they are,
   and is refused if it would remove a module you have a dialog or the state
   explorer open on.
 - **Your session.** Tasks started through `rug ctl` appear on the Run board,
@@ -112,7 +113,7 @@ for you, and declining it exits `4`.*
 ```sh
 rug ctl modules                      # module names, latest tasks, cached plans
 rug ctl plan platform/networking platform/networking/subnets --show --wait
-rug ctl output platform/networking   # what the module's latest task printed
+rug ctl output platform/networking   # what the module's task printed
 rug ctl apply 1 --wait               # ask you to apply plan 1, and wait for it
 ```
 
@@ -120,7 +121,7 @@ rug ctl apply 1 --wait               # ask you to apply plan 1, and wait for it
 |---|---|
 | `ready` | Wait until a rug for this project is open (`--timeout`, 10 seconds by default) |
 | `status` | Show the active tasks, cached plans and open requests, with their ids |
-| `modules` | List the modules, each with its latest task and cached plan |
+| `modules` | List the modules, each with the task running there or else the last one that ran, the task queued behind it, an earlier one that failed, and the cached plan |
 | `refresh` | Look for modules again, as `r` does, and print which were added or removed |
 | `output <module or task id>` | Print a task's output: the last 200 lines, or `--tail N` / `--all`. Write a module whose name is a number as `./123` |
 | `wait <id>…` | Wait for tasks to finish, or for you to answer requests and for what they start. `--timeout` stops the waiting, nothing else |
@@ -129,7 +130,7 @@ rug ctl apply 1 --wait               # ask you to apply plan 1, and wait for it
 | `apply <plan id>…` | Ask you to apply exactly these cached plans |
 | `destroy <module>…` | Ask you to destroy |
 | `init --upgrade <module>…` | Ask you to run `init -upgrade` |
-| `unlock <module>…` | Ask you to force-unlock |
+| `unlock <module>…` | Ask you to force-unlock. Refused if rug knows of no lock, or if the lock is on local state, which can't be force-unlocked |
 | `cancel <id>…` | Interrupt tasks that `rug ctl` started, or take back requests |
 | `show <module>` | Put the module's output on your screen |
 

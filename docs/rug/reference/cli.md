@@ -30,21 +30,32 @@ Runs `plan` on the matching modules.
 
 ### `rug apply`
 
-Runs `apply -auto-approve` on the matching modules. rug lists the modules and
-asks for confirmation first, unless `-y` is given.
+Plans the matching modules, shows what would change, asks once, and applies exactly
+those plans. With `-y`, runs `apply -auto-approve` instead, without planning first or
+asking. See [Reviewing before an apply](../headless.md#reviewing-before-an-apply).
 
 ### `rug destroy`
 
-Runs `destroy -auto-approve` on the matching modules. rug lists the modules and
-asks for confirmation first, unless `-y` is given.
+The same for a destroy: plans it, shows what would go, asks once, and applies those
+plans. With `-y`, runs `destroy -auto-approve` instead.
 
 ### Options for `init`, `plan`, `apply` and `destroy`
 
 | Option | Description |
 |---|---|
-| `--filter <FILTER>` | Only run on modules whose path, as shown by `rug list`, contains this substring. An empty value is an error, so an unset variable in a script cannot select everything |
+| `--filter <STRING>` | Only run on modules whose path, as shown by `rug list`, contains this substring. Repeat it to add modules that contain another. An empty value is an error, so an unset variable in a script cannot select everything |
+| `--exclude <STRING>` | Leave out modules whose path contains this substring, even if `--filter` matches them. Can be repeated. An empty value is an error, and so is one that matches no module |
 | `--all` | Run on all discovered root modules. This is also what happens when `--filter` is omitted |
-| `-y`, `--yes` | Skip the confirmation prompt (`apply` and `destroy`) |
+| `--parallelism <N>` | How many modules to run at once, at least 1, instead of [`parallelism`](../configuration.md#rugtoml) in `rug.toml` |
+| `-y`, `--yes` | Don't plan first and don't ask (`apply` and `destroy`) |
+
+Arguments for terraform go after `--`, and rug's own options before it:
+
+```sh
+rug plan --all -- -lock=false -var-file=prod.tfvars
+```
+
+See [Extra arguments](../headless.md#extra-arguments).
 
 ### `rug exec`
 
@@ -53,7 +64,7 @@ rug exec [OPTIONS] <SUBCOMMAND> [-- <ARGS>...]
 ```
 
 Runs any subcommand the binary supports on the matching modules. It takes
-`--filter` and `--all` like the commands above.
+`--filter`, `--exclude`, `--all` and `--parallelism` like the commands above.
 
 Arguments for the subcommand go after `--`:
 
@@ -71,11 +82,14 @@ rug exec state --all -- list
 ### `rug list`
 
 Prints the config file in use and the discovered modules, then exits. With
-`--show-library`, library modules are listed too, marked `(library)`.
+`--show-library`, library modules are listed too, marked `(library)`. `--filter` and
+`--exclude` preview what they select. Any skipped
+[git worktrees](modules.md#git-worktrees) are named on stderr.
 
 ```sh
 rug --dir infra/ list
 rug --dir infra/ --show-library list
+rug --dir infra/ list --filter network --exclude prod
 ```
 
 ### `rug ctl`
@@ -98,8 +112,8 @@ prints the guide they follow. See
 
 | Code | Meaning |
 |---|---|
-| `0` | Every task succeeded |
-| `1` | A task failed, no modules matched, or rug hit an error |
+| `0` | Every task succeeded, or there was nothing to apply |
+| `1` | A task failed, you declined, no modules were selected, or rug hit an error |
 | `2` | Invalid command line |
 | `130` / `143` / `129` | rug was stopped by SIGINT / SIGTERM / SIGHUP |
 
@@ -110,6 +124,7 @@ See [Headless mode](../headless.md#exit-codes) for details.
 | Variable | Effect |
 |---|---|
 | `TF_BINARY` | Name on PATH, or absolute path, of the terraform/tofu binary; overrides `binary` in `rug.toml` |
+| `TF_DATA_DIR` | rug looks there instead of in `.terraform`, relative to each module as terraform does |
 | `TF_INPUT` | Tasks run with `TF_INPUT=0` unless you set this yourself |
 | `NO_COLOR` | Any non-empty value strips colour from headless output on a terminal too |
 

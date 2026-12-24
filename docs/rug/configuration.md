@@ -8,7 +8,9 @@ project's config further up is never picked up. If none is found there, rug
 looks the same way from the current directory.
 
 `rug list` prints which file was used. A `rug.toml` that exists but can't be
-parsed is an error rather than being ignored.
+parsed is an error rather than being ignored. So is a key rug doesn't know: a
+misspelt `parallelism` stops rug, with the line and the valid keys, instead of
+leaving you with the default.
 
 Because `binary` names a program to run, rug refuses a `rug.toml` owned by
 another user. It accepts your own, root's, and one owned by whoever owns the
@@ -24,10 +26,12 @@ All fields are optional:
 binary = "tofu"
 
 # Maximum number of concurrent terraform processes (default: 4, minimum: 1).
+# --parallelism overrides it for one headless run.
 parallelism = 4
 
 # Directories to skip during module discovery.
 # The start directory itself is always searched, whatever its name.
+# Git worktrees below it are always skipped.
 ignore_dirs = [".terraform", ".git", "node_modules", ".terragrunt-cache"]
 
 # Also list library modules (no backend/cloud/lock signals) in `rug list`,
@@ -52,5 +56,6 @@ rug picks the binary to run in this order:
 | Variable | Effect |
 |---|---|
 | `TF_BINARY` | Name on PATH, or absolute path, of the terraform/tofu binary; overrides `binary` in `rug.toml` |
+| `TF_DATA_DIR` | rug looks there instead of in `.terraform`, relative to each module as terraform does |
 | `TF_INPUT` | Tasks run with `TF_INPUT=0` unless you set this yourself |
 | `NO_COLOR` | Any non-empty value strips colour from [headless output](headless.md#colour) on a terminal too |

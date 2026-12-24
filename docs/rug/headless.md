@@ -23,10 +23,10 @@ the exit code tells CI what happened.
 |---|---|---|
 | `init` | `terraform init` | |
 | `plan` | `terraform plan` | |
-| `apply` | `terraform apply -auto-approve` | prompts for confirmation unless `-y` |
-| `destroy` | `terraform destroy -auto-approve` | prompts for confirmation unless `-y` |
-| `exec <cmd> [args...]` | arbitrary subcommand | |
-| `list` | prints the config file in use and discovered modules, then exits | |
+| `apply` | `terraform plan`, then `terraform apply` of that plan | [shows what the plans change and asks](#reviewing-before-an-apply) in between. With `-y`: `terraform apply -auto-approve` |
+| `destroy` | `terraform plan -destroy`, then `terraform apply` of that plan | the same. With `-y`: `terraform destroy -auto-approve` |
+| `exec <cmd> [-- args...]` | arbitrary subcommand | never prompts for confirmation |
+| `list` | prints the config file in use and discovered modules, then exits | takes `--filter` and `--exclude`, to preview what they select; names any skipped [git worktrees](reference/modules.md#git-worktrees) on stderr |
 
 `exec` runs anything the binary supports — `rug exec validate --all`, for
 example.
@@ -37,21 +37,101 @@ For `init`, `plan`, `apply`, `destroy` and `exec`:
 
 | Flag | Description |
 |---|---|
-| `--filter <string>` | Only run on modules whose path, as shown by `rug list`, contains this substring. An empty value is an error, so an unset variable in a script cannot select everything |
+| `--filter <string>` | Only run on modules whose path, as shown by `rug list`, contains this substring. Repeat it to add modules: one that contains any of the values is selected. An empty value is an error, so an unset variable in a script cannot select everything |
+| `--exclude <string>` | Leave out modules whose path contains this substring, whatever `--filter` or `--all` selects. Can be repeated. An empty value is an error, and so is one that matches no module: a typo stops the run instead of running the module you meant to protect |
 | `--all` | Run on all discovered root modules — also what happens when `--filter` is omitted |
-| `-y` / `--yes` | Skip confirmation prompt (apply and destroy; not accepted by `exec`) |
+| `--parallelism <N>` | How many modules to run at once, at least 1. Overrides `parallelism` in `rug.toml` for this run |
+| `-y` / `--yes` | Don't plan first and don't ask (apply and destroy; not accepted by `exec`) |
 
 ## Examples
 
 ```sh
 rug --dir infra/ plan --all
-rug --dir infra/ apply --filter vpc -y
+rug --dir infra/ apply --filter vpc        # plan, review, then apply that plan
+rug --dir infra/ apply --filter vpc -y     # for CI: apply without asking
+rug --dir infra/ plan --filter network --filter dns --exclude prod
+rug --dir infra/ plan --all --parallelism 8 -- -lock=false -var-file=prod.tfvars
 rug --dir infra/ exec validate --all
-rug --dir infra/ list
+rug --dir infra/ list --exclude prod
 ```
 
-To pass arguments through to the subcommand, see
-[`rug exec`](reference/cli.md#rug-exec).
+## Reviewing before an apply
+
+Without `-y`, `apply` and `destroy` plan every selected module first, list what
+the plans change, and ask once:
+
+```
+About to run APPLY on 2 of 3 modules:
+  • platform/dns                 +1 ~0 -2
+  • platform/networking          no changes, skipped
+  • platform/networking/subnets  outputs only
+
+Total: +1 ~0 -2
+
+Continue? [y/N]
+```
+
+`y` applies exactly those plans, whatever you edit in the meantime. Any other
+answer, or a closed stdin, applies nothing and exits `1`.
+
+- If any plan fails, rug applies nothing and exits `1` without asking.
+- If no module has changes, it says so and exits `0` without asking.
+- `changes unknown` means that rug found no counts in the output, as with `-json`.
+  The plan is applied if you say `y`.
+- If something else changed the state before you answered, the apply fails with
+  terraform's own message about a stale plan.
+
+Sometimes rug can't plan first. It then says why, asks with only the module names,
+and runs `apply -auto-approve` or `destroy -auto-approve` on all of them. This
+happens if:
+
+- a selected module uses the `remote` backend, which can't save a plan that runs
+  remotely. A `cloud` block can, with OpenTofu or with Terraform 1.6 or later;
+- an [extra argument](#extra-arguments) can't be combined with a saved plan.
+
+## Extra arguments
+
+Every command that runs terraform passes on what follows `--`, after the arguments
+rug adds itself. rug's own flags go before it:
+
+```sh
+rug plan --all -- -lock=false -var-file=prod.tfvars
+rug init --filter vpc -- -upgrade
+```
+
+Each task runs in its module's directory, so a relative path is resolved there.
+
+Before `--`, `--parallelism` and `--exclude` are about modules. After it,
+`-parallelism=N` limits the resources each terraform works on at once, and
+OpenTofu's `-exclude=ADDRESS` leaves out a resource.
+
+`rug plan` refuses `-detailed-exitcode`. It makes terraform exit `2` when a plan has
+changes, which rug would report as a failure. `-json` works, but leaves the resource
+counts out of the summary.
+
+### With `apply` and `destroy`
+
+The confirmation prompt shows the extra arguments, because they can change what you
+approve: `rug apply -- -destroy` destroys. Without `-y`, rug passes each one to the
+step it is for:
+
+| Arguments | Go to |
+|---|---|
+| `-var`, `-var-file`, `-target`, `-target-file`, `-exclude`, `-exclude-file`, `-replace`, `-refresh`, `-refresh-only`, `-destroy` | the plan |
+| `-lock`, `-lock-timeout`, `-parallelism`, `-input`, `-json`, `-no-color`, `-compact-warnings`, `-concise`, `-show-sensitive`, `-deprecation`, `-consolidate-warnings`, `-consolidate-errors` | the plan and the apply |
+| `-auto-approve`, `-suppress-forget-errors` | the apply |
+| anything else, such as a saved plan (`rug apply -- tfplan`) | no plan first: rug asks without showing changes |
+
+An ephemeral variable is needed in both steps: set it with `TF_VAR_<name>`.
+
+The two steps read `TF_CLI_ARGS_plan` and `TF_CLI_ARGS_apply`, for a destroy as
+well. With `-y` there is one step, which reads `TF_CLI_ARGS_apply` for `apply` and
+`TF_CLI_ARGS_destroy` for `destroy`. So that none of your arguments gets lost, rug
+doesn't plan first either if:
+
+- `TF_CLI_ARGS_apply` or `TF_CLI_ARGS` has an argument that is not for the apply of a
+  saved plan, such as `-var-file` or `-target`. Put it in `TF_CLI_ARGS_plan` instead.
+- `TF_CLI_ARGS_destroy` is set and you run `rug destroy`.
 
 ## Output
 
@@ -59,7 +139,8 @@ stdout carries only the `[module] …` lines of terraform's own output, so it is
 safe to pipe or parse. rug's own messages go to stderr: when every task has
 finished it prints a summary, one row per module in the order they were
 listed — status, duration and, for `plan`, `apply` and `destroy`, the resource
-counts — and a one-line total:
+counts (`outputs only` for a plan that only saves new output values) — and a
+one-line total:
 
 ```
 rug: summary
@@ -68,6 +149,10 @@ rug: summary
   platform/networking/subnets  failed   0.1s
 rug: 3 modules: 2 succeeded, 1 failed in 0.3s, +2 ~0 -0
 ```
+
+After a [review](#reviewing-before-an-apply) the summary is about the apply, and
+leaves out the modules that were skipped. An `apply` or `destroy` that fails has no
+counts, because terraform doesn't say how far it got.
 
 A run of a single module gets that total as one line
 (`rug: platform/dns: success in 0.2s, +1 ~0 -0`). The summary is also printed
@@ -85,8 +170,8 @@ always shows colour.
 
 | Code | Meaning |
 |---|---|
-| `0` | Every task succeeded |
-| `1` | A task failed, or no modules matched the filter — a failed plan fails the pipeline |
+| `0` | Every task succeeded, or there was nothing to apply |
+| `1` | A task failed, you declined, no modules were selected, or a `--filter` or `--exclude` value was refused — a failed plan fails the pipeline |
 | `2` | Invalid command line |
 | `130` / `143` / `129` | rug was stopped by SIGINT (++ctrl+c++) / SIGTERM / SIGHUP: `128` plus the signal number |
 
@@ -119,6 +204,9 @@ jobs:
       - run: rug --dir infra/ plan --all
 ```
 
+To apply in CI, use `rug apply -y`: without `-y` it waits for an answer, and applies
+nothing if stdin is closed.
+
 Give the job whatever credentials your backends and providers need; tasks
 inherit the job's environment.
 
@@ -134,6 +222,10 @@ interrupt — what one ++ctrl+c++ does to terraform run by hand — so it stops
 gracefully and releases its state lock. rug keeps streaming output until every
 task has exited, prints how many were cancelled, and exits with the signal's
 code from the table above. Tasks that had not started yet never start.
+
+The same goes for the plans that `apply` and `destroy` make first: after a signal
+nothing is applied. At the confirmation prompt a signal ends rug at once, with the
+same exit code.
 
 !!! warning "A second signal is a hard kill"
 

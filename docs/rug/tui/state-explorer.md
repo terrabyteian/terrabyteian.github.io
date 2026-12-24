@@ -15,7 +15,8 @@ sits above its indented member resources.
 
 The explorer shows the state terraform itself would use: the active
 workspace's file for a local backend, or the output of `state pull` for a
-remote one.
+remote one and for a state that OpenTofu encrypted. It follows `TF_WORKSPACE` and
+`TF_DATA_DIR` if you set them.
 
 ## Sensitive values
 
@@ -55,8 +56,26 @@ board, joining the existing session or creating one. A targeted task shows a
 `-target=` addresses.
 
 A targeted plan is [cached](cached-plans.md#targeted-plans) like any other.
-Targeted apply and destroy launched from the explorer run `-target=…` directly
-and never consume the cached plan.
+Targeted apply and destroy launched from the explorer run `-target=…` directly,
+never from the cached plan. If one of these operations changes the state, the
+module's [cached plan is dropped](cached-plans.md#when-a-plan-is-dropped), so plan
+again before you apply.
+
+## While an operation runs
+
+A box shows how far a targeted apply or destroy, a taint or a `state rm` is:
+
+| Key | Action |
+|---|---|
+| `Tab` | Leave the explorer and watch it on the Run screen, where `C` cancels it |
+| `Esc` / `q` | Leave the explorer; it runs on |
+| `C` | Taint and remove from state: stop after the current resource |
+
+Taint and remove from state work through several resources one at a time, so you
+can't leave those until they are done or you stop them with `C`. The resource being
+worked on is finished first, because terraform doesn't interrupt either command,
+unless it was still waiting for another task in the module. The result lists what
+failed, with the error, and what was not done.
 
 The full list of keys is in the
 [key bindings reference](../reference/key-bindings.md#state-explorer).

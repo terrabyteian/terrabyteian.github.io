@@ -31,14 +31,17 @@
 |---|---|
 | `j` / `k` / `↑` / `↓` | Move board cursor |
 | `g` / `G` | Jump to first / last |
-| `PgUp` / `PgDn` | Scroll output pane |
+| `PgUp` / `PgDn` | Scroll output pane; it stays there while a task prints, and follows again once you scroll to the end |
 | `Space` | Toggle row in the board subset |
 | `Ctrl+Space` | Range-select rows |
 | `*` / `c` | Select all rows / clear subset |
-| `i` / `p` / `a` / `d` | Init / plan / apply / destroy (subset, or all if none marked) |
+| `!` | Make the failed rows the subset, so `p` or `a` retries just those (again to unmark them) |
+| `f` / `F` | Jump to the next / previous failed row |
+| `e` | Show the output of the failed task marked `✗` on the row, or go back |
+| `i` / `p` / `a` / `d` | Init / plan / apply / destroy (subset, or all if none marked; a `+` [guest row](../agents.md#what-stays-yours) only if marked) |
 | `I` / `P` / `A` / `D` | Same, highlighted row only |
 | `u` / `U` | Init `-upgrade` / force-unlock |
-| `C` | Cancel active tasks in scope; once all are cancelling, offer to kill them |
+| `C` | Cancel the running and queued tasks in scope; once all are cancelling, offer to kill them |
 | `o` | Review the oldest request from [`rug ctl`](../agents.md#approve-what-an-agent-asks-for) |
 | `x` | Clear completed task history |
 | Mouse drag | Select output text (copied to clipboard on release) |
@@ -48,8 +51,10 @@
 | `Y` | Copy the whole output of the highlighted task |
 | `Enter` | Fullscreen output |
 | `w` | Toggle output wrap |
+| `/` | [Search the output](../tui/running.md#searching-the-output) (`Enter` keep, `Esc` clear) |
+| `n` / `N` | Next / previous match |
 | `s` | State explorer for the highlighted module |
-| `Esc` | Clear an active selection, then back to Select / exit fullscreen |
+| `Esc` | Clear the search, then an active selection, then back to Select / exit fullscreen |
 | `?` | Help |
 | `q` / `Ctrl-C` | Quit — asks first while tasks are running ([Quitting](../tui/quitting.md)) |
 
@@ -73,3 +78,12 @@
 | `r` | Refresh state |
 | `Esc` | Clear the applied filter, then close |
 | `q` | Close |
+
+While a targeted apply or destroy, a taint or a `state rm`
+[is running](../tui/state-explorer.md#while-an-operation-runs):
+
+| Key | Action |
+|---|---|
+| `Tab` | Leave the explorer and watch it on the Run screen, where `C` cancels it |
+| `Esc` / `q` | Leave the explorer; it runs on |
+| `C` | Taint and remove from state: stop after the current resource |

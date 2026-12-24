@@ -3,6 +3,77 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/rug/releases).
 
+## 0.19.0 { #v0.19.0 }
+
+*December 24, 2026*
+
+`rug apply` and `rug destroy` show you what they will change before they ask, and
+the TUI's apply dialog does too. Three things behave differently after you upgrade,
+so check your scripts.
+
+**Different after upgrading**
+
+- `rug apply` and `rug destroy` without `-y` now
+  [plan first](headless.md#reviewing-before-an-apply). They list what every plan
+  changes, ask once, and apply exactly those plans. If a plan fails, nothing is
+  applied. If nothing would change, rug doesn't ask and exits `0`. With `-y`
+  nothing is different.
+- A key in `rug.toml` that rug doesn't know [is an error](configuration.md). A
+  misspelt `parallelism` used to be ignored.
+- Modules inside linked git worktrees below the start directory
+  [are skipped](reference/modules.md#git-worktrees). Each is another branch's copy,
+  usually with the same remote state, so `rug apply --all -y` could apply an old
+  branch over what is live. If you keep a bare repository with its worktrees beside
+  each other, rug started above them now finds no modules and says which worktrees
+  it skipped. Start it in one of them.
+
+**New**
+
+- The [apply dialog](tui/cached-plans.md) shows what each plan changes, with
+  destroys in red, and warns if you have edited files since the plan was made.
+- `/` [searches the output](tui/running.md#searching-the-output) on the Run screen,
+  and `n` / `N` go from match to match.
+- `f` / `F` jump between failed modules, and `!` marks them all, so `p` or `a`
+  [retries just those](tui/running.md#retrying-what-failed).
+- Headless runs take [`--exclude`, a repeated `--filter`, `--parallelism`](headless.md#flags),
+  and [arguments for terraform after `--`](headless.md#extra-arguments), such as
+  `rug plan --all -- -lock=false`. An `--exclude` that matches no module is an error,
+  so a typo can't run the module you meant to protect. So is a `--filter` that
+  selects nothing, as before.
+- You can [leave the state explorer](tui/state-explorer.md#while-an-operation-runs)
+  while a targeted apply or destroy runs, with ++tab++ to watch it or ++esc++, and
+  stop a taint or `state rm` of several resources with `C`. The result gives the
+  error for each one that failed.
+- `U` shows which operation took the lock and how long ago, and answers when rug
+  knows of no lock. A lock on local state can't be force-unlocked, so `U` and
+  `rug ctl unlock` say who holds it instead.
+- A plan that only changes outputs says `outputs only`. It used to show nothing.
+- If rug finds only library modules, it says so and how to make one a root module.
+
+**Fixed**
+
+- A module with a task queued behind the running one shows the running one, as
+  `apply +plan`. `C` cancels both. It used to hide the running apply and cancel
+  only the queued task.
+- A failed task stays in sight when another takes over its row. The row keeps a red
+  `✗destroy`, and `e` shows what that task printed.
+- A saved plan is dropped once an apply, a destroy, a taint or a `state rm` has
+  changed the module's state. rug used to offer it, and the apply failed as stale.
+- With `TF_DATA_DIR` set, the state explorer reads the workspace and backend that
+  terraform uses. It could show the default workspace while a destroy ran against
+  another. Modules that `init` downloaded there are no longer listed.
+- The state explorer reads state that OpenTofu encrypted. It used to say there was
+  none.
+- Resources whose `for_each` key holds `${`, `%{` or a line break can be targeted.
+- Output you have scrolled up to stays still while the task prints.
+- Progress that redraws its line shows only its last state, not `10%20%100%`.
+- An apply or destroy that failed no longer shows the counts it had planned.
+- If a module's directory or the terraform binary is missing, the error says which.
+- On macOS, a finished task could in rare cases show as running until another one
+  ended.
+- Task times are exact, also for tasks that take a fraction of a second.
+- The first key after resizing the terminal works.
+
 ## 0.18.0 { #v0.18.0 }
 
 *December 22, 2026*
