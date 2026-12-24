@@ -59,3 +59,9 @@ uv run scripts/record-wut-demo.py ../wut
 ```
 
 `demo.jpg` is a still of it, for browsers without JavaScript.
+
+The GIF in wut's README is the same recording. Remake it after re-recording:
+
+```sh
+vhs demos/wut/demo-gif.tape && mv demo.gif ../wut/docs/demo.gif
+```
