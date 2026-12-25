@@ -3,6 +3,27 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/wut/releases).
 
+## 0.3.0 { #v0.3.0 }
+
+*December 25, 2026*
+
+wut fits [a phone or a small pane](reading.md#small-screens). On an ordinary terminal
+it looks the same as before.
+
+- App names stay readable in a narrow window. At about 40 columns they used to shrink
+  to nothing.
+- The top line continues on a second line where it used to be cut off.
+- A window with more height than width has the full memory and disk rankings under
+  the table. On a phone held upright, the details of the machine, of what you select
+  and of each temperature get lines of their own.
+- A short window still shows GPU, disk and network, in one line.
+- The help scrolls with ++arrow-up++ ++arrow-down++ where it doesn't fit, and the
+  question before stopping an app is never cut off.
+- You can see that wut is paused at every size.
+- The smallest size is 30×6. It used to be 40×8.
+- In a short window, “Most disk” no longer says “nobody right now” when it only has no
+  room to show who.
+
 ## 0.2.1 { #v0.2.1 }
 
 *December 24, 2026*

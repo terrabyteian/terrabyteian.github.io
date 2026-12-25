@@ -58,6 +58,21 @@ The colors show how close a part is to its limit. Where it doesn't name one, the
 go by what is usual for that kind of part. [Which sensors are read](numbers.md#temperatures)
 depends on the system.
 
+## Small screens
+
+wut fits a phone held upright, or a small pane, from 30 columns by 6 rows.
+
+- **Narrow:** below 80 columns the table keeps the names, CPU and what the rows are
+  ranked by. Disk, PID and the bar come back as there is room for them. Select a row
+  to see the rest of it at the bottom.
+- **More height than width:** the memory and disk rankings go under the table in full.
+  On a phone, details move to a second line, also those of each temperature.
+- **Short:** GPU, disk and network share one line. The disk figure is reads and writes
+  together, and the network figure is both directions.
+
+Not every key fits at the bottom of a narrow screen. ++question++ lists them all, and
+++arrow-up++ ++arrow-down++ scroll the list where it is longer than the screen.
+
 ## Keys
 
 | Key | Does |
