@@ -3,6 +3,27 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/wut/releases).
 
+## 0.4.0 { #v0.4.0 }
+
+*December 26, 2026*
+
+wut shows [who is using the GPU](reading.md#the-apps). Press ++g++ to rank by it.
+
+- Every app and process has a GPU column. 100% is a whole graphics processor. On macOS
+  it needs no `sudo`.
+- On Linux it covers AMD, NVIDIA with its own driver, Intel with the `i915` driver, and
+  the Raspberry Pi. It hasn't been tried on real cards yet, so please
+  [report](https://github.com/terrabyteian/wut/issues) what looks wrong. Where the system
+  doesn't say who uses the GPU, there is no such column.
+- On macOS the GPU line at the top is right when several monitors are open. They used to
+  take readings from each other, so it could be far too low. It is now what the apps add
+  up to.
+- An idle process that wakes up shows sooner.
+- `wut --once` has a GPU column as well, second after CPU. A script that reads the table
+  by position needs a change.
+- wut uses a little more CPU for this: about 1.9% of one core instead of 1.6%, at four
+  refreshes a second.
+
 ## 0.3.0 { #v0.3.0 }
 
 *December 25, 2026*

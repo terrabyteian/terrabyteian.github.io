@@ -15,7 +15,7 @@ machine as a whole has room. On the right is what wut itself is using.
 |---|---|
 | CPU | How much of all cores is in use, then a small bar per core. Fast and slow cores are grouped where the machine has both. The temperature is that of the CPU. |
 | Memory | What is in use and what makes it up. File cache counts as available, because the system gives it back when asked. |
-| GPU | Load, memory in use and temperature. Left out where the system doesn't publish it. |
+| GPU | Load, memory in use and temperature. On macOS the load is what the apps below add up to. Left out where the system doesn't publish it. |
 | Disk | Reads and writes on physical drives, and free space. |
 | Network | Traffic on physical interfaces. |
 
@@ -24,6 +24,8 @@ machine as a whole has room. On the right is what wut itself is using.
 One row per app, with `×19` for the number of processes in it. 100% CPU is one
 core kept busy, so an app can go well beyond that. The bar's scale is above it.
 
+- 100% GPU is a whole graphics processor. The column is left out where the system
+  doesn't say [who uses it](numbers.md#gpu).
 - Rows below 1% CPU count as idle, and are ordered by memory.
 - Memory and disk have their own rankings beside the table, or below it in a
   narrow window, so you don't have to re-sort to see them.
@@ -63,7 +65,7 @@ depends on the system.
 wut fits a phone held upright, or a small pane, from 30 columns by 6 rows.
 
 - **Narrow:** below 80 columns the table keeps the names, CPU and what the rows are
-  ranked by. Disk, PID and the bar come back as there is room for them. Select a row
+  ranked by. Disk, GPU, PID and the bar come back as there is room for them. Select a row
   to see the rest of it at the bottom.
 - **More height than width:** the memory and disk rankings go under the table in full.
   On a phone, details move to a second line, also those of each temperature.
@@ -81,7 +83,7 @@ Not every key fits at the bottom of a narrow screen. ++question++ lists them all
 | ++enter++ | Open or close an app |
 | ++x++ | Stop the selection, after asking |
 | ++slash++ | Filter by name, arguments, user or pid |
-| ++c++ ++m++ ++d++ | Rank by CPU, memory or disk |
+| ++c++ ++g++ ++m++ ++d++ | Rank by CPU, GPU, memory or disk |
 | ++a++ | One row per app, or per process |
 | ++t++ | Temperatures, and back |
 | ++space++ | Pause |
