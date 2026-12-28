@@ -36,14 +36,48 @@ How long the GPU worked for each process, as a share of the last second.
 
 ## Memory
 
-A process's memory is what would come back if it quit:
+A process's memory is what it holds itself:
 
 - **macOS**: the physical footprint, which is what Activity Monitor shows.
-- **Linux**: resident memory minus the shared part.
+- **Linux**: resident memory without files and shared memory.
 
 Neither is the RSS that most tools show. RSS counts a shared library once for
 every process that uses it, so an app with thirty processes looks far bigger
 than it is.
+
+### Forked processes on Linux
+
+The workers of gunicorn or php-fpm, or Redis while it saves, share memory with the
+process they were forked from until one of them changes it. wut divides that between
+them, so that an app's total is what the app takes. If you stop one worker, less than
+its figure comes back, because the others still use what it shared.
+
+How much is shared is read every 3 seconds while they are at work, or less often if they
+are many or very large. In between you see what was read last.
+
+| Mark | Meaning |
+|---|---|
+| `~` before a memory figure | Not known exactly. Either the app is changing: since the last reading processes came, went, grew or shrank by 16 MB or more. The mark goes when a reading finds the app steady. Or the system doesn't tell how much is shared, as it does only to the owner of a process and to root. Then what is shared is counted in each process, and the figure is too high. |
+| `–` | The process was forked and what it holds hasn't been read yet. That takes up to 3 seconds, or longer with very large processes. |
+
+Where the forked processes hold less than 16 MB together, what they share isn't divided
+but counted in each. An app made of many such small groups can be shown with a good deal
+too much.
+
+In the table of `wut --once`, `~` and `>=` are directly before the number, so a script
+that reads numbers has to take them off first.
+
+## Disk
+
+What each process read and wrote, as the kernel counts it, averaged over the last second.
+
+On Linux, when a process collects a child that has ended, the kernel adds the child's
+disk use to the parent's own. wut takes it off again, so that a shell isn't shown with
+what its `cp` did. What wut never saw a child do stays with the parent: all of it for
+commands that come and go between two refreshes.
+
+Free space is that of the volume with your home directory. On Linux it reads `– free`
+when that volume doesn't answer, as on a network volume whose server is gone.
 
 ## Temperatures
 
@@ -81,14 +115,18 @@ than it is.
 === "Linux"
 
     The disk use of other users' processes is hidden, and on AMD and Intel cards their
-    GPU use. Both are shown as `–`.
+    GPU use. Both are shown as `–`, and an app that is only partly hidden has `≥` before
+    the sum of the rest. How much memory other users' forked processes share is hidden
+    too, so [their memory has a `~`](#memory).
     GPU load is shown for AMD cards, whose driver publishes it in `/sys`, and for
     NVIDIA cards, through the library that comes with their driver.
 
 Run `sudo wut` to see everything.
 
 In a container, wut can only see the container's own processes, while the CPU
-and memory figures at the top are those of the whole machine.
+and memory figures at the top are those of the whole machine. There root may not
+see what is hidden on Linux either, unless the container has the `SYS_PTRACE`
+capability.
 
 ## Cost
 
@@ -103,3 +141,7 @@ one core:
 
 htop is a little lighter. It shows less about processes it isn't allowed to read, and
 doesn't say which of them use the GPU.
+
+On Linux, reading how much memory forked processes share takes up to 1% of a core more
+for each app that forks and is at work. With many of them it adds up: 20 groups of eight
+busy processes took 2.4% more.

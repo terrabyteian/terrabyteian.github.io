@@ -3,6 +3,68 @@
 Notable changes in each release. Binaries and the full commit history are on
 the [GitHub releases page](https://github.com/terrabyteian/wut/releases).
 
+## 0.5.0 { #v0.5.0 }
+
+*December 27, 2026*
+
+wut says so where a figure is only part of the answer, and is harder to make stop the
+wrong thing. The new [marks](reading.md#the-apps) are `≥` and `≠`.
+
+**Figures**
+
+- `≥` before an app's figure means at least that much. Where the system tells what some
+  of an app's processes use and not what the others do, the row used to show the sum of
+  the known ones as if it were everything. On Linux without root, an app that wrote
+  450 MB/s could read `0`.
+- The memory bar is as long as its percentage says. It used to fall short as memory
+  filled: at 94%, only 76% of it was drawn.
+- `wut --once` has `>=` directly before such a number, and its CPU, GPU, memory and disk
+  columns are each one character wider. A script that reads the table by position, or
+  takes every field for a number, needs a change.
+
+**Stopping an app**
+
+- `≠` after the number of processes means that programs of the same name in different
+  places share the row, such as two copies of an app. In a wide window the user column
+  says how many other users a row has, as in `root +2`.
+- The question before stopping says when it is about several places or users, and lists
+  them where there is room.
+- An answer counts once the question has been up for half a second. Text that was pasted
+  or typed ahead into the wrong pane used to answer it before it was drawn, so a paste
+  with `x` and `y` in it could stop the busiest app.
+- Pasted text goes into the filter while you are typing one, and is ignored otherwise.
+
+**The terminal**
+
+- Closing the window, losing the ssh session or killing the tmux pane ends wut as if you
+  had pressed ++q++. It used to leave a crash report on macOS, and a core dump on Linux
+  where those are enabled.
+- A terminal that stays open but stops reading, as when the network under an ssh
+  connection dies, no longer makes wut grow by 25 to 30 MB a minute. `kill` and
+  ++ctrl+c++ end it within a few seconds. They used to be ignored until the terminal
+  read again.
+
+**Linux**
+
+- An app that forks is no longer shown with a multiple of its memory. A Python program
+  with 400 MB and eight forked workers read 3.5 GB, and now reads 404 MB. This goes for
+  gunicorn, php-fpm, Apache, and Redis while it saves. Where the figure isn't known
+  exactly it has a `~`: [what that means](numbers.md#memory).
+- A shell or `make` is no longer shown with all that a `cp`, `tar` or compiler read and
+  wrote, in the moment that one ends. It put every shell and build at the top of the
+  disk ranking for no reason.
+- Free disk space is that of the volume with your home directory, not of `/`. With
+  `/home` on a volume of its own, a full one was never mentioned. On Fedora Atomic and
+  CoreOS the top line said “disk nearly full” for good.
+- A home directory on a network volume whose server is gone no longer holds up every
+  other number. Free space reads `– free` until it answers again.
+- Memory that isn't known is `–`. It used to be `0 B`.
+
+**macOS**
+
+- A service (`.xpc`) outside `/System` that isn't inside an app has a row of its own. It
+  used to count for the app that started it.
+
 ## 0.4.0 { #v0.4.0 }
 
 *December 26, 2026*

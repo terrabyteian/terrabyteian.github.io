@@ -16,7 +16,7 @@ machine as a whole has room. On the right is what wut itself is using.
 | CPU | How much of all cores is in use, then a small bar per core. Fast and slow cores are grouped where the machine has both. The temperature is that of the CPU. |
 | Memory | What is in use and what makes it up. File cache counts as available, because the system gives it back when asked. |
 | GPU | Load, memory in use and temperature. On macOS the load is what the apps below add up to. Left out where the system doesn't publish it. |
-| Disk | Reads and writes on physical drives, and free space. |
+| Disk | Reads and writes on physical drives, and free space on the volume with your home directory. |
 | Network | Traffic on physical interfaces. |
 
 ## The apps
@@ -27,6 +27,12 @@ core kept busy, so an app can go well beyond that. The bar's scale is above it.
 - 100% GPU is a whole graphics processor. The column is left out where the system
   doesn't say [who uses it](numbers.md#gpu).
 - Rows below 1% CPU count as idle, and are ordered by memory.
+- A row stands for everything with the same name. `≠` after the number of processes
+  means that these are programs in different places, such as two copies of an app or two
+  versions side by side. An app and its helpers are in one place. A script is where its
+  interpreter is, so two `node server.js` are not told apart.
+- A wide window has a column for the user: that of the busiest process in the row, and
+  `+2` after it means two more.
 - Memory and disk have their own rankings beside the table, or below it in a
   narrow window, so you don't have to re-sort to see them.
 - The order is refreshed once a second, and not at all while you are choosing a
@@ -35,7 +41,9 @@ core kept busy, so an app can go well beyond that. The bar's scale is above it.
 | Mark | Meaning |
 |---|---|
 | `–` | The system won't say. It is never shown as 0. |
-| `~` | Estimated. |
+| `~` | Estimated. Before a memory figure on Linux: [not known exactly](numbers.md#memory). |
+| `≥` | At least that much. The system won't say what some of the app's processes use, and this is the sum of the others. |
+| `≠` | Programs of the same name in different places share the row. |
 | short-lived processes | CPU time that no visible process used: programs that started and finished between two refreshes, as in a build. |
 | hidden processes | The same in a container, where it is mostly the rest of the machine. |
 
@@ -81,7 +89,7 @@ Not every key fits at the bottom of a narrow screen. ++question++ lists them all
 |---|---|
 | ++arrow-up++ ++arrow-down++ | Select a row, and hold the rows still |
 | ++enter++ | Open or close an app |
-| ++x++ | Stop the selection, after asking |
+| ++x++ | Stop the selection, after asking. If that is several users or places, the question says so |
 | ++slash++ | Filter by name, arguments, user or pid |
 | ++c++ ++g++ ++m++ ++d++ | Rank by CPU, GPU, memory or disk |
 | ++a++ | One row per app, or per process |
@@ -92,4 +100,19 @@ Not every key fits at the bottom of a narrow screen. ++question++ lists them all
 | ++question++ | Help |
 | ++q++ | Quit |
 
-Only ++y++ confirms stopping something. Any other key cancels.
+Before stopping something wut asks: ++y++ asks it to quit, ++f++ forces it, which loses
+unsaved work, and any other key leaves it running. The answer counts once the question
+has been up for half a second, so that text typed ahead can't answer it.
+
+Most terminals mark pasted text as such. Then it goes into the filter while you are
+typing one, and is ignored otherwise. In a terminal that doesn't, a paste is as many key
+presses: `q` in it quits, `t` swaps to the temperatures, and only stopping is guarded, by
+that half second.
+
+## When the terminal goes away
+
+Closing the window or losing the ssh session ends wut, as ++q++ does.
+
+A terminal can also stay open and yet stop reading, as when the network under an ssh
+connection dies. wut waits for it, and shows a fresh reading as soon as it reads again.
+Asked to end, with `kill` or ++ctrl+c++, it does so after three or four seconds.

@@ -43,7 +43,7 @@ brew install terrabyteian/tap/wut
 ## Numbers you can believe
 
 <dl class="tb-care">
-  <div><dt>Unknown is never zero</dt><dd>What the system won’t say is shown as –. Estimates carry a ~.</dd></div>
+  <div><dt>Unknown is never zero</dt><dd>What the system won’t say is shown as –. Estimates carry a ~, and a total with a part missing a ≥.</dd></div>
   <div><dt>Nothing goes missing</dt><dd>Programs that come and go between two refreshes, as in a build, get a row of their own.</dd></div>
   <div><dt>Fresh, not jumpy</dt><dd>The screen updates four times a second. Rates are averages over the last second, however fast you refresh.</dd></div>
   <div><dt>Rows hold still</dt><dd>While you move through the list its order is frozen, so you stop the process you meant.</dd></div>
